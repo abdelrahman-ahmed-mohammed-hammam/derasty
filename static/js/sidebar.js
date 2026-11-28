@@ -3,9 +3,10 @@
 
   const shell = document.querySelector(".app-shell");
   const toggle = document.querySelector(".sidebar-toggle");
+  const closeButton = document.querySelector(".sidebar-close");
   const sidebar = document.getElementById("app-sidebar");
   const backdrop = document.querySelector(".sidebar-backdrop");
-  if (!shell || !toggle || !sidebar || !backdrop) return;
+  if (!shell || !toggle || !closeButton || !sidebar || !backdrop) return;
 
   const smallScreen = window.matchMedia("(max-width: 980px)");
 
@@ -30,6 +31,11 @@
 
   toggle.addEventListener("click", function () {
     setOpen(!isOpen());
+  });
+
+  closeButton.addEventListener("click", function () {
+    setOpen(false);
+    toggle.focus();
   });
 
   backdrop.addEventListener("click", function () {

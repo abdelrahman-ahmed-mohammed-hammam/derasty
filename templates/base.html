@@ -39,8 +39,12 @@
     "author": {"@type": "Person", "name": "عبدالرحمن أحمد محمد همام"}
   }
   </script>
+  <link rel="icon" href="{{ url_for('static', filename='icons/favicon.svg') }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
   <script src="{{ url_for('static', filename='js/sidebar.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/pwa.js') }}" data-sw-url="{{ url_for('service_worker') }}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -48,10 +52,13 @@
   {% set current = request.endpoint %}
   <div class="app-shell">
     <aside id="app-sidebar" class="sidebar" aria-label="التنقل الرئيسي">
-      <a class="brand" href="{{ url_for('home') }}">
-        <span class="brand-mark">د</span>
-        <span class="brand-text">دراستي<small>منصة المراجعة الدراسية</small></span>
-      </a>
+      <div class="sidebar-top">
+        <a class="brand" href="{{ url_for('home') }}">
+          <span class="brand-mark">د</span>
+          <span class="brand-text">دراستي<small>منصة المراجعة الدراسية</small></span>
+        </a>
+        <button class="sidebar-close" type="button" aria-label="إخفاء القائمة">×</button>
+      </div>
 
       <div class="side-group">
         <p class="side-label">القائمة الرئيسية</p>
@@ -88,11 +95,6 @@
       <main id="main" class="content">
         {% block content %}{% endblock %}
       </main>
-
-      <footer class="app-footer">
-        <span>دراستي — منصة مراجعة محلية تعمل من ملفات JSON.</span>
-        <span class="muted">لا حسابات · لا تخزين محلي · واجهة واحدة.</span>
-      </footer>
     </div>
   </div>
 </body>

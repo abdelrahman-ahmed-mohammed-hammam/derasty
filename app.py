@@ -179,6 +179,15 @@ def sources():
     )
 
 
+@app.get("/sw.js")
+def service_worker():
+    """Service worker served from the origin root so its scope covers all pages."""
+    response = app.send_static_file("sw.js")
+    response.headers["Service-Worker-Allowed"] = "/"
+    response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
 @app.get("/robots.txt")
 def robots_txt():
     lines = [
