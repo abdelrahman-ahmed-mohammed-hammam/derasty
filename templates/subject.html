@@ -2,6 +2,7 @@
 {% from "_components.html" import video_card, mindmap, flashcards with context %}
 {% block title %}{{ subject.title }} — مراجعة أولى ثانوي الترم الأول | دراستي{% endblock %}
 {% block description %}مراجعة {{ subject.title }} للصف الأول الثانوي الترم الأول: فيديوهات الشرح والتدريبات، اختبار NotebookLM، خريطة ذهنية وملصق، وملخص من الكتاب الرسمي.{% endblock %}
+{% block page_label %}{{ subject.title }}{% endblock %}
 
 {% block content %}
 <header class="page-header">

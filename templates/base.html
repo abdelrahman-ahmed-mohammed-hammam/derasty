@@ -8,7 +8,7 @@
   <meta name="author" content="عبدالرحمن أحمد محمد همام">
   <meta name="language" content="Arabic">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#01162c">
+  <meta name="theme-color" content="#031427">
   <link rel="canonical" href="{{ canonical_url }}">
   <link rel="alternate" hreflang="ar" href="{{ canonical_url }}">
   <link rel="alternate" hreflang="x-default" href="{{ canonical_url }}">
@@ -44,33 +44,50 @@
 <body>
   <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 
-  <header class="site-header">
-    <div class="header-inner">
+  {% set current = request.endpoint %}
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="التنقل الرئيسي">
       <a class="brand" href="{{ url_for('home') }}">
         <span class="brand-mark">د</span>
-        <span class="brand-text">دراستي<small>أولى ثانوي · الترم الأول</small></span>
+        <span class="brand-text">دراستي<small>منصة المراجعة الدراسية</small></span>
       </a>
 
-      <nav class="site-nav" aria-label="التنقل الرئيسي">
-        <a href="{{ url_for('home') }}">المواد</a>
-        <a href="{{ url_for('curriculum') }}">المنهج</a>
-        <a href="{{ url_for('stages_page') }}">المراحل</a>
-        <a href="{{ url_for('videos_page') }}">الفيديو</a>
-        <a href="{{ url_for('quiz_page', quiz_id=quizzes[0].id) }}">الاختبارات</a>
-        <a href="{{ url_for('sources') }}">المصادر</a>
-      </nav>
-    </div>
-  </header>
+      <div class="side-group">
+        <p class="side-label">القائمة الرئيسية</p>
+        <nav class="side-nav" aria-label="أقسام المنصة">
+          <a class="{% if current in ['home', 'subject_page'] %}active{% endif %}" href="{{ url_for('home') }}"><span class="nav-icon">▦</span>المواد</a>
+          <a class="{% if current == 'curriculum' %}active{% endif %}" href="{{ url_for('curriculum') }}"><span class="nav-icon">▤</span>المنهج</a>
+          <a class="{% if current in ['stages_page', 'stage_page'] %}active{% endif %}" href="{{ url_for('stages_page') }}"><span class="nav-icon">◷</span>المراحل</a>
+          <a class="{% if current == 'videos_page' %}active{% endif %}" href="{{ url_for('videos_page') }}"><span class="nav-icon">▶</span>الفيديو</a>
+          <a class="{% if current == 'quiz_page' %}active{% endif %}" href="{{ url_for('quiz_page', quiz_id=quizzes[0].id) }}"><span class="nav-icon">✓</span>الاختبارات</a>
+          <a class="{% if current == 'sources' %}active{% endif %}" href="{{ url_for('sources') }}"><span class="nav-icon">◇</span>المصادر</a>
+        </nav>
+      </div>
 
-  <main id="main" class="container">
-    {% block content %}{% endblock %}
-  </main>
+      <div class="sidebar-foot">
+        <span class="side-badge">الصف الأول الثانوي</span>
+        <span>الترم الأول · ٢٠٢٦/٢٠٢٧</span>
+      </div>
+    </aside>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>دراستي — صُنعت بواسطة <strong>عبدالرحمن أحمد محمد همام</strong> · المقرر الرسمي ٢٠٢٦/٢٠٢٧.</p>
-      <p class="muted">بدون حسابات أو تخزين محلي · واجهة واحدة · روابط NotebookLM والفيديو من المصادر نفسها.</p>
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <small>دراستي / الصف الأول الثانوي</small>
+          <strong>{% block page_label %}لوحة المواد{% endblock %}</strong>
+        </div>
+        <div class="topbar-meta"><span class="status-dot"></span> المقرر الرسمي ٢٠٢٦/٢٠٢٧</div>
+      </header>
+
+      <main id="main" class="content">
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="app-footer">
+        <span>دراستي — منصة مراجعة محلية تعمل من ملفات JSON.</span>
+        <span class="muted">لا حسابات · لا تخزين محلي · واجهة واحدة.</span>
+      </footer>
     </div>
-  </footer>
+  </div>
 </body>
 </html>
