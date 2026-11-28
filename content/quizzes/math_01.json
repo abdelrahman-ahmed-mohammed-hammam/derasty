@@ -1,0 +1,21 @@
+{
+  "id": "math_01",
+  "subject_id": "math",
+  "title": "اختبار شامل — الرياضيات",
+  "spec_year": "2026/2027",
+  "spec_source": "كتاب الطالب الرسمي — الرياضيات (بالعربية)",
+  "source_url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Mathematics_AR_Tr1_Secondary.pdf",
+  "verified_at": "2026-11-27",
+  "questions": [
+    {"id":"m1","unit_id":"math-u1","text":"ما قيمة i² في الأعداد المركبة؟","options":["1","−1","0","i"],"answer_index":1,"explanation":"الوحدة التخيلية i تُعرّف بأن i² = −1.","source_ref":"الوحدة 1 ص4"},
+    {"id":"m2","unit_id":"math-u1","text":"إذا كان المميّز Δ > 0 في معادلة من الدرجة الثانية فإن:","options":["الجذور متساوية","الجذور حقيقية مختلفة","الجذور مركبة","لا جذور"],"answer_index":1,"explanation":"Δ > 0 يعني جذرين حقيقيين مختلفين، وΔ = 0 متساويان، وΔ < 0 مركبان.","source_ref":"الوحدة 1 ص10"},
+    {"id":"m3","unit_id":"math-u1","text":"مجموع جذري المعادلة ax²+bx+c=0 يساوي:","options":["b/a","−b/a","c/a","−c/a"],"answer_index":1,"explanation":"من علاقة الجذرين بالمعاملات: r₁+r₂ = −b/a.","source_ref":"الوحدة 1 ص14"},
+    {"id":"m4","unit_id":"math-u1","text":"جداء جذري المعادلة ax²+bx+c=0 يساوي:","options":["c/a","−c/a","b/a","−b/a"],"answer_index":0,"explanation":"من علاقة الجذرين بالمعاملات: r₁r₂ = c/a.","source_ref":"الوحدة 1 ص14"},
+    {"id":"m5","unit_id":"math-u1","text":"لإيجاد إشارة الدالة نبدأ بـ:","options":["رسم المحور فقط","إيجاد جذور الدالة ثم اختبار الفترات","ضرب الجذور","جمع المعاملات"],"answer_index":1,"explanation":"نحدد الجذور ثم نختبر إشارة الدالة في كل فترة بين الجذور.","source_ref":"الوحدة 1 ص20"},
+    {"id":"m6","unit_id":"math-u2","text":"نسبة مساحتي مضلعين متشابهين تساوي:","options":["نسبة الأطول","مربع نسبة الأطول","ضعف نسبة الأطول","مكعب نسبة الأطول"],"answer_index":1,"explanation":"نسبة المساحات = (نسبة الأطول المطابقة)².","source_ref":"الوحدة 2 ص45"},
+    {"id":"m7","unit_id":"math-u3","text":"منصف الزاوية في المثلث يقسم الضلع المقابل بنسبة:","options":["الضلعين المجاورين للزاوية","المساحتين","الزاويتين","المحيط"],"answer_index":0,"explanation":"نظرية منصف الزاوية: يقسم الضلع المقابل بنسبة الضلعين المجاورين.","source_ref":"الوحدة 3 ص72"},
+    {"id":"m8","unit_id":"math-u4","text":"π راديان تساوي:","options":["90°","180°","360°","60°"],"answer_index":1,"explanation":"العلاقة: π راديان = 180°.","source_ref":"الوحدة 4 ص90"},
+    {"id":"m9","unit_id":"math-u4","text":"tan θ يساوي:","options":["المجاور/الوتر","المقابل/الوتر","المقابل/المجاور","الوتر/المقابل"],"answer_index":2,"explanation":"tan θ = المقابل ÷ المجاور = sin θ ÷ cos θ.","source_ref":"الوحدة 4 ص95"},
+    {"id":"m10","unit_id":"math-u4","text":"sin(180° − θ) يساوي:","options":["−sin θ","sin θ","cos θ","−cos θ"],"answer_index":1,"explanation":"من الزوايا المنتسبة: sin(180°−θ) = sin θ بينما cos(180°−θ) = −cos θ.","source_ref":"الوحدة 4 ص103"}
+  ]
+}

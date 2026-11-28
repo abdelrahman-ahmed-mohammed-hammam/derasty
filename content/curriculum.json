@@ -1,0 +1,394 @@
+{
+  "schema_version": 1,
+  "grade": "1",
+  "term": "1",
+  "academic_year": "2026/2027",
+  "track_note": "الصف الأول الثانوي سنة واحدة لكل الأنظمة؛ العام والبكالوريا يدرسان نفس المنهج في الفصل الدراسي الأول، والافتراق يكون في الصف الثاني.",
+  "verified_at": "2026-11-27",
+  "sources": [
+    {
+      "id": "moe-books-sec",
+      "title": "المكتبة الإلكترونية لوزارة التربية والتعليم – كتب الصف الثانوي",
+      "url": "https://ellibrary.moe.gov.eg/Books-sec/"
+    },
+    {
+      "id": "moe-decision-234",
+      "title": "قرار وزاري ٢٣٤ لسنة ٢٠٢٥",
+      "url": "https://moe.gov.eg/ar/what-s-on/news/17-9-25-1/"
+    },
+    {
+      "id": "grade1-index",
+      "title": "فهرس كتب ومناهج الصف الأول الثانوي 2026/2027 (مرتبط بالملفات الرسمية)",
+      "url": "https://elbakalorya.com/kotob-awla-thanawy/"
+    }
+  ],
+  "stages": [
+    {
+      "id": "october",
+      "title": "أكتوبر – التأسيس",
+      "description": "شرح الوحدات والمفاهيم الأساسية: النحو والبلاغة والأدب، قواعد ومفردات وكتابة الإنجليزية، الغلاف المائي والجوي، وظائف الرياضيات، ومبادئ الفلسفة والمنطق والتاريخ."
+    },
+    {
+      "id": "november",
+      "title": "نوفمبر – المراجعة الشهرية",
+      "description": "مراجعات مركّزة لما درسه الطالب: مراجعة نوفمبر للعربية والعلوم، ومعسكر نوفمبر للإنجليزية."
+    },
+    {
+      "id": "midterm_review",
+      "title": "الاستعداد لمنتصف العام",
+      "description": "مراجعات شاملة وتدريبات وحل نماذج: الرياضيات، الفلسفة والمنطق، والتاريخ، إضافة إلى إعادة وصل ما تعلّمه الطالب في أكتوبر ونوفمبر."
+    }
+  ],
+  "subjects": [
+    {
+      "id": "arabic",
+      "title": "اللغة العربية",
+      "book": {
+        "title": "كتاب الطالب – اللغة العربية – الصف الأول الثانوي – الترم الأول",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/arabic_1sec_t1.pdf",
+        "pages": 152
+      },
+      "support_books": [
+        {
+          "title": "القواعد الأساسية للنحو والصرف",
+          "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/naho_general_TR1_1sec.pdf",
+          "pages": 184
+        },
+        {
+          "title": "كتاب القصة",
+          "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Arabic_language_STORY_Sec1_Tr1.pdf",
+          "pages": 124
+        }
+      ],
+      "syllabus_url": "https://elbakalorya.com/manhag-arabi-awla-thanawy/",
+      "units": [
+        {
+          "id": "ar-texts",
+          "title": "النصوص والقراءات",
+          "lessons": [
+            {"title": "مكارم الأخلاق وحاتم الطائي — قراءة", "page": 3},
+            {"title": "شباب تسامى للعلا وكهول — شعر: السموأل", "page": 10},
+            {"title": "قيم الحياة الزوجية — نثر: أمامة بنت الحارث", "page": 19},
+            {"title": "قيم اجتماعية — قراءة: شوقي ضيف", "page": 29},
+            {"title": "العفو مأمول — شعر: كعب بن زهير", "page": 37},
+            {"title": "من أجل حياة كريمة — نص قرآني", "page": 45},
+            {"title": "تكنولوجيا المعلومات — قراءة: د. نبيل علي", "page": 55},
+            {"title": "ابدأ بنفسك — شعر: أبو الأسود الدؤلي", "page": 62},
+            {"title": "آداب صناعة الكتاب — نثر: عبد الحميد بن يحيى الكاتب", "page": 71}
+          ],
+          "topics": ["قيم عربية", "التسامح والسلام", "العلم والأخلاق"]
+        },
+        {
+          "id": "ar-nahw",
+          "title": "النحو والصرف",
+          "lessons": [
+            {"title": "الأفعال الناقصة والتامة – أفعال المقاربة والرجاء والشروع", "page": 6},
+            {"title": "إعمال اسم الفاعل – إعمال صيغ المبالغة", "page": 33},
+            {"title": "إعمال اسم المفعول", "page": 60}
+          ],
+          "reference_book": "القواعد الأساسية للنحو والصرف (184 صفحة، 59 بنداً في 12 وحدة)"
+        },
+        {
+          "id": "ar-balagha",
+          "title": "البلاغة",
+          "lessons": [
+            {"title": "الحقيقة والمجاز", "page": 13},
+            {"title": "التشبيه", "page": 21},
+            {"title": "الاستعارة المكنية", "page": 39},
+            {"title": "الاستعارة التصريحية", "page": 47}
+          ]
+        },
+        {
+          "id": "ar-adab",
+          "title": "تاريخ الأدب",
+          "lessons": [
+            {"title": "الشعر في العصر الجاهلي", "page": 15},
+            {"title": "النثر في العصر الجاهلي", "page": 24},
+            {"title": "عصر صدر الإسلام", "page": 42},
+            {"title": "لمحة أدبية", "page": 50},
+            {"title": "الشعر في العصر الأموي", "page": 66},
+            {"title": "النثر في العصر الأموي", "page": 76}
+          ]
+        },
+        {
+          "id": "ar-story",
+          "title": "القصة: قصة أبو الفوارس عنترة بن شداد",
+          "lessons": [{"title": "القصة كاملة", "page": 1}],
+          "needs_curriculum_check": true,
+          "note": "الفيديو المتاح موسوم 2025؛ راجع إدراج النص في مقرر 2026/2027 قبل الاعتماد النهائي."
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "title": "اللغة الإنجليزية (اللغة الأجنبية الأولى)",
+      "book": {
+        "title": "كتاب الطالب – اللغة الإنجليزية – اللغة الأجنبية الأولى – الصف الأول الثانوي – الترم الأول",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/English_1sec_t1.pdf",
+        "pages": 172
+      },
+      "syllabus_url": "https://elbakalorya.com/manhag-english-awla-thanawy/",
+      "units": [
+        {
+          "id": "en-u1", "title": "Unit 1 — Egypt’s Heritage",
+          "grammar": "Past Simple and Past Continuous", "grammar_page": 11,
+          "lessons": [
+            {"title": "Taking Pride in Our Beloved Egypt — reading", "page": 12},
+            {"title": "Moments That Shaped Us — listening", "page": 15},
+            {"title": "Now Starts Long Ago — listening & speaking", "page": 17},
+            {"title": "Where Pride Begins — reading", "page": 19},
+            {"title": "An Essay about Technology — writing", "page": 22}
+          ]
+        },
+        {
+          "id": "en-u2", "title": "Unit 2 — Hands Help, Hearts Care",
+          "grammar": "Modal Verbs (Must – have to)", "grammar_page": 24,
+          "lessons": [
+            {"title": "The Warm Bread — reading", "page": 25},
+            {"title": "Planting Trees, Growing Myself — listening", "page": 28},
+            {"title": "Voluntary Work — listening & speaking", "page": 30},
+            {"title": "Serving the Community in Times of Danger — reading", "page": 32},
+            {"title": "Show, Don’t Just Tell — writing", "page": 34}
+          ]
+        },
+        {
+          "id": "en-u3", "title": "Unit 3 — Truth Vs. Lies",
+          "grammar": "Conditional Sentences", "grammar_page": 36,
+          "lessons": [
+            {"title": "When Appearances Lie — reading", "page": 37},
+            {"title": "Wise Choices in a World Full of Traps — listening", "page": 40},
+            {"title": "Fake Appearance — listening & speaking", "page": 42},
+            {"title": "The Truth Trap — reading", "page": 44},
+            {"title": "Essay Writing Development Plan — writing", "page": 46}
+          ]
+        },
+        {
+          "id": "en-u4", "title": "Unit 4 — Save and Shine",
+          "grammar": "Verbs + (inf or -ing) Forms", "grammar_page": 57,
+          "lessons": [
+            {"title": "Go Green — reading", "page": 58},
+            {"title": "One Bag at a Time — listening", "page": 61},
+            {"title": "Small Actions Can Make a Difference — listening & speaking", "page": 63},
+            {"title": "Helping Our Community — reading", "page": 65},
+            {"title": "Formal Email Writing — writing", "page": 68}
+          ]
+        },
+        {
+          "id": "en-u5", "title": "Unit 5 — Using Technology at Schools",
+          "grammar": "Countable and Uncountable Nouns", "grammar_page": 69,
+          "lessons": [
+            {"title": "Why Learning a Foreign Language Matters — reading", "page": 70},
+            {"title": "My Journey as a Multilingual — listening", "page": 73},
+            {"title": "Modern Technology and Learning Foreign Languages — listening & speaking", "page": 75},
+            {"title": "Ramy’s Journey with English — reading", "page": 77},
+            {"title": "Informal Email — writing", "page": 79}
+          ]
+        },
+        {
+          "id": "en-u6", "title": "Unit 6 — Job Hunting",
+          "grammar": "Definite and Indefinite Articles", "grammar_page": 80,
+          "lessons": [
+            {"title": "The Modern Job Hunt — reading", "page": 81},
+            {"title": "Job Interview — listening", "page": 84},
+            {"title": "Career Decisions — listening & speaking", "page": 86},
+            {"title": "My Resume — reading", "page": 88},
+            {"title": "Curriculum Vitae (CV) — writing", "page": 90}
+          ]
+        }
+      ],
+      "cross_cutting": [
+        {"id": "en-grammar", "title": "القواعد العامة (كل الوحدات)"},
+        {"id": "en-vocabulary", "title": "المفردات (كل الوحدات)"},
+        {"id": "en-story", "title": "القصة: Old Man and the Sea"},
+        {"id": "en-writing", "title": "مهارات الكتابة: المقال، الإيميل الرسمي وغير الرسمي، السيرة الذاتية"}
+      ]
+    },
+    {
+      "id": "math",
+      "title": "الرياضيات",
+      "book": {
+        "title": "كتاب الطالب – الرياضيات (بالعربية) – الصف الأول الثانوي – الترم الأول",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Mathematics_AR_Tr1_Secondary.pdf",
+        "pages": 121
+      },
+      "syllabus_url": "https://elbakalorya.com/manhag-riyadiyat-awla-thanawy/",
+      "units": [
+        {
+          "id": "math-u1", "title": "الأعداد المركبة والمعادلات من الدرجة الثانية",
+          "lessons": [
+            {"title": "مقدمة عن الأعداد المركبة — Complex Numbers", "page": 4},
+            {"title": "تحديد نوع جذري المعادلة التربيعية", "page": 10},
+            {"title": "العلاقة بين جذري معادلة الدرجة الثانية ومعاملات حدودها", "page": 14},
+            {"title": "إشارة الدالة — Sign of the Function", "page": 20},
+            {"title": "متباينات الدرجة الثانية في مجهول واحد", "page": 27}
+          ]
+        },
+        {
+          "id": "math-u2", "title": "التشابه",
+          "lessons": [
+            {"title": "تشابه المضلعات", "page": 32},
+            {"title": "تشابه المثلثات", "page": 36},
+            {"title": "العلاقة بين مساحتي سطحي مضلعين متشابهين", "page": 45},
+            {"title": "تطبيقات التشابه في الدائرة", "page": 53}
+          ]
+        },
+        {
+          "id": "math-u3", "title": "النسب في المثلث",
+          "lessons": [
+            {"title": "المستقيمات المتوازية والأجزاء المتناسبة", "page": 62},
+            {"title": "منصفا الزاوية والأجزاء المتناسبة", "page": 72}
+          ]
+        },
+        {
+          "id": "math-u4", "title": "المثلثات والموال",
+          "lessons": [
+            {"title": "الزاوية الموجهة", "page": 82},
+            {"title": "القياس الستيني والقياس الدائري لزاوية", "page": 90},
+            {"title": "الدوال المثلثية", "page": 95},
+            {"title": "الزوايا المنتسبة", "page": 103},
+            {"title": "التمثيل البياني للدوال المثلثية", "page": 112},
+            {"title": "إيجاد قياس زاوية بمعلومية إحدى نسبها المثلثية", "page": 116}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "integrated_sciences",
+      "title": "العلوم المتكاملة",
+      "book": {
+        "title": "كتاب الطالب – العلوم المتكاملة (بالعربية) – الصف الأول الثانوي – الترم الأول",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_ARABIC_1_Secondary_TR1.pdf",
+        "pages": 114
+      },
+      "syllabus_url": "https://elbakalorya.com/manhag-olom-motkamla-awla-thanawy/",
+      "units": [
+        {
+          "id": "sci-hydrosphere", "title": "الغلاف المائي",
+          "lessons": [
+            {"title": "الغلاف المائي على كوكب الأرض", "page": 5},
+            {"title": "الخواص الكيميائية للماء", "page": 8},
+            {"title": "الخواص الفيزيائية للماء", "page": 16},
+            {"title": "المحاليل المائية وخواصها", "page": 28},
+            {"title": "الأهمية البيولوجية للماء", "page": 31},
+            {"title": "التكيفات البيولوجية للكائنات الحية في البيئة المائية", "page": 37},
+            {"title": "تأثير غازات الهواء الجوي على البيئات المائية", "page": 43},
+            {"title": "تأثير الضوء والإشعاع الشمسي على البيئات المائية", "page": 50},
+            {"title": "تأثير الضغط المائي على الكائنات الحية", "page": 56},
+            {"title": "التوازن البيئي ودور الإنسان في استدامة الحياة المائية", "page": 60}
+          ]
+        },
+        {
+          "id": "sci-atmosphere", "title": "الغلاف الجوي",
+          "lessons": [
+            {"title": "مكونات وطبقات الغلاف الجوي", "page": 68},
+            {"title": "التفاعلات الكيميائية في الغلاف الجوي", "page": 78},
+            {"title": "العوامل الفيزيائية وتأثيرها في الغلاف الجوي", "page": 84},
+            {"title": "الغلاف الجوي ودور العلم في استدامته", "page": 98}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "philosophy_logic",
+      "title": "الفلسفة والمنطق",
+      "book": {
+        "title": "كتاب الطالب – الفلسفة والمنطق – الصف الأول الثانوي – الترم الأول",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Philosophy_and_Logic_Tr1_1sec.pdf",
+        "pages": 111
+      },
+      "syllabus_url": "https://elbakalorya.com/manhag-falsafa-awla-thanawy/",
+      "units": [
+        {
+          "id": "ph-u1", "title": "التفكير الإنساني",
+          "lessons": [
+            {"title": "معنى التفكير الإنساني وتطبيقاته", "page": 2},
+            {"title": "أساليب التفكير الإنساني", "page": 5},
+            {"title": "الفلسفة والدين والعلم", "page": 8},
+            {"title": "التفكير الناقد والتفكير الإبداعي", "page": 13}
+          ]
+        },
+        {
+          "id": "ph-u2", "title": "الفلسفة",
+          "lessons": [
+            {"title": "نشأة الفلسفة", "page": 22},
+            {"title": "تعريفات الفلسفة", "page": 23},
+            {"title": "مباحث الفلسفة ومشكلاتها الأساسية", "page": 25},
+            {"title": "أهمية الفلسفة للإنسان والمجتمع", "page": 28},
+            {"title": "الموقف الفلسفي", "page": 32},
+            {"title": "خصائص الموقف الفلسفي", "page": 33},
+            {"title": "تحديات الموقف الفلسفي", "page": 34},
+            {"title": "مهارات التفكير الفلسفي", "page": 37}
+          ]
+        },
+        {
+          "id": "ph-u3", "title": "المنطق",
+          "lessons": [
+            {"title": "تعريف المنطق", "page": 48},
+            {"title": "المنطق في حياتنا اليومية", "page": 48},
+            {"title": "أهمية المنطق", "page": 48},
+            {"title": "عوامل الوقوع في أخطاء التفكير", "page": 50},
+            {"title": "المنطق واللغة", "page": 52},
+            {"title": "الحدود المنطقية", "page": 53},
+            {"title": "المفهوم والماصدق", "page": 56},
+            {"title": "القضايا المنطقية", "page": 62}
+          ]
+        },
+        {
+          "id": "ph-u4", "title": "الاستدلال",
+          "lessons": [
+            {"title": "تعريف الاستدلال", "page": 82},
+            {"title": "الاستدلال المباشر", "page": 82},
+            {"title": "الاستدلال غير المباشر (القياس)", "page": 89}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "title": "التاريخ",
+      "book": {
+        "title": "كتاب الطالب – التاريخ – الصف الأول الثانوي – الترم الأول",
+        "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/History_Sec1_Tr1.pdf",
+        "pages": 171
+      },
+      "syllabus_url": "https://elbakalorya.com/manhag-tarikh-awla-thanawy/",
+      "units": [
+        {
+          "id": "hist-u1", "title": "مدخل إلى دراسة التاريخ والحضارة",
+          "lessons": [
+            {"title": "الحضارة والتاريخ", "page": 4},
+            {"title": "مصادر دراسة الحضارات", "page": 8},
+            {"title": "عوامل قيام الحضارات", "page": 12}
+          ]
+        },
+        {
+          "id": "hist-u2", "title": "مصر القديمة (الفرعونية)",
+          "lessons": [
+            {"title": "ملامح من تاريخ مصر القديمة", "page": 20},
+            {"title": "الحياة الاقتصادية", "page": 25},
+            {"title": "الحياة السياسية والإدارية", "page": 34},
+            {"title": "الحياة الاجتماعية", "page": 44},
+            {"title": "الحياة الدينية", "page": 51},
+            {"title": "الحياة الثقافية والفكرية", "page": 55}
+          ]
+        },
+        {
+          "id": "hist-u3", "title": "حضارات الشرق الأدنى القديم",
+          "lessons": [
+            {"title": "حضارة بلاد العراق القديم", "page": 68},
+            {"title": "حضارة فينيقيا", "page": 76}
+          ]
+        },
+        {
+          "id": "hist-u4", "title": "العالم القديم ومصر",
+          "lessons": [
+            {"title": "الحضارة اليونانية «الإغريقية»", "page": 86},
+            {"title": "مصر تحت حكم البطالمة", "page": 95},
+            {"title": "الحضارة الرومانية", "page": 104},
+            {"title": "مصر تحت حكم الرومان", "page": 114}
+          ]
+        }
+      ]
+    }
+  ]
+}

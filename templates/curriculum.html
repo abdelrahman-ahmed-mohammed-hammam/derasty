@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}المنهج الكامل للصف الأول الثانوي الترم الأول — دراستي{% endblock %}
+{% block description %}خريطة منهج الصف الأول الثانوي الترم الأول ٢٠٢٦/٢٠٢٧: المواد والوحدات والدروس وأرقام الصفحات من كتب الطالب الرسمية.{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <p class="eyebrow">الخريطة الرسمية</p>
+  <h1>منهج الصف الأول الثانوي — الترم الأول</h1>
+  <p>{{ curriculum.track_note }}</p>
+  <p class="muted">المصدر: كتب الطالب الرسمية للعام {{ curriculum.academic_year }}، والمؤرخة في {{ curriculum.verified_at }}.</p>
+</header>
+
+<nav class="toc" aria-label="المواد">
+  {% for subject in curriculum.subjects %}
+    <a href="#{{ subject.id }}">{{ subject.title }}</a>
+  {% endfor %}
+</nav>
+
+{% for subject in curriculum.subjects %}
+<section id="{{ subject.id }}" class="curriculum-subject">
+  <div class="section-heading">
+    <h2>{{ subject.title }}</h2>
+    <a class="btn btn-small" href="{{ url_for('subject_page', subject_id=subject.id) }}">صفحة المادة ←</a>
+  </div>
+
+  <div class="book-links">
+    <a class="link" href="{{ subject.book.url }}" target="_blank" rel="noopener noreferrer">📕 {{ subject.book.title }} ({{ subject.book.pages }} صفحة) ↗</a>
+    {% if subject.syllabus_url %}<a class="link" href="{{ subject.syllabus_url }}" target="_blank" rel="noopener noreferrer">فهرس المنهج ↗</a>{% endif %}
+    {% for extra in subject.get('support_books', []) %}
+      <a class="link" href="{{ extra.url }}" target="_blank" rel="noopener noreferrer">📗 {{ extra.title }} ({{ extra.pages }} صفحة) ↗</a>
+    {% endfor %}
+  </div>
+
+  <div class="grid grid-units">
+    {% for unit in subject.units %}
+    <article class="card unit-card">
+      <h3>{{ unit.title }}</h3>
+      {% if unit.get('grammar') %}<p class="muted">القاعدة: {{ unit.grammar }} — ص{{ unit.grammar_page }}</p>{% endif %}
+      <ol class="lesson-list">
+        {% for lesson in unit.get('lessons', []) %}
+          <li><span>{{ lesson.title }}</span>{% if lesson.page %}<small>ص{{ lesson.page }}</small>{% endif %}</li>
+        {% endfor %}
+      </ol>
+      {% if unit.get('topics') %}<p class="muted">{{ unit.topics | join(' · ') }}</p>{% endif %}
+      {% if unit.get('needs_curriculum_check') %}<p class="note">{{ unit.note }}</p>{% endif %}
+    </article>
+    {% endfor %}
+    {% for extra in subject.get('cross_cutting', []) %}
+    <article class="card unit-card">
+      <h3>{{ extra.title }}</h3>
+      <p class="muted">محتوى عرضي يخدم كل الوحدات — راجع صفحة المادة لمصادره.</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+<section class="sources-strip">
+  <h2>مصادر الخريطة</h2>
+  <ul>
+    {% for source in curriculum.sources %}<li><a class="link" href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title }} ↗</a></li>{% endfor %}
+  </ul>
+</section>
+{% endblock %}

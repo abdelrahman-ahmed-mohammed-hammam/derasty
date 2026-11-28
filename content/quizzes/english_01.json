@@ -1,0 +1,21 @@
+{
+  "id": "english_01",
+  "subject_id": "english",
+  "title": "اختبار شامل — اللغة الإنجليزية (اللغة الأجنبية الأولى)",
+  "spec_year": "2026/2027",
+  "spec_source": "كتاب الطالب الرسمي — اللغة الأجنبية الأولى",
+  "source_url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/English_1sec_t1.pdf",
+  "verified_at": "2026-11-27",
+  "questions": [
+    {"id":"e1","unit_id":"en-u1","text":"What is the form of the Past Continuous?","options":["did + verb","was/were + verb-ing","have + verb-ed","will + verb"],"answer_index":1,"explanation":"Past Continuous = was/were + verb-ing، ويُستخدم لحدث مستمر في الماضي.","source_ref":"Unit 1 — grammar p11"},
+    {"id":"e2","unit_id":"en-u2","text":"Which verb expresses an external obligation?","options":["must","have to","can","may"],"answer_index":1,"explanation":"must يعبّر عن إلزام داخلي من المتكلم، أما have to فيعبّر عن إلزام خارجي.","source_ref":"Unit 2 — grammar p24"},
+    {"id":"e3","unit_id":"en-u3","text":"Complete: If it ___ tomorrow, we will stay home.","options":["rain","rains","will rain","rained"],"answer_index":1,"explanation":"في الشرط الحقيقي: If + Present Simple, will + infinitive.","source_ref":"Unit 3 — grammar p36"},
+    {"id":"e4","unit_id":"en-u4","text":"Which verb is followed by -ing?","options":["want","decide","enjoy","hope"],"answer_index":2,"explanation":"enjoy, avoid, suggest, mind, finish تتبعها -ing؛ أما want/decide/hope فتتبعها to + inf.","source_ref":"Unit 4 — grammar p57"},
+    {"id":"e5","unit_id":"en-u5","text":"'Information' is:","options":["countable","uncountable","plural only","a verb"],"answer_index":1,"explanation":"information لا تُعدّ؛ نقول some information أو a piece of information.","source_ref":"Unit 5 — grammar p69"},
+    {"id":"e6","unit_id":"en-u6","text":"We use 'the' when the noun is:","options":["new and unknown","known to the listener","plural and general","an idea"],"answer_index":1,"explanation":"«the» تُستخدم للاسم المعروف للمستمع أو المشار إليه سابقاً.","source_ref":"Unit 6 — grammar p80"},
+    {"id":"e7","unit_id":"en-writing","text":"A suitable closing for a formal email is:","options":["Bye!","Yours sincerely","Take care","See you"],"answer_index":1,"explanation":"Yours sincerely (أو Yours faithfully) هي الخاتمة الرسمية.","source_ref":"Unit 4 — writing p68"},
+    {"id":"e8","unit_id":"en-writing","text":"CV stands for:","options":["Current Version","Curriculum Vitae","Course Value","Certificate of Value"],"answer_index":1,"explanation":"CV = Curriculum Vitae، وهي السيرة الذاتية المختصرة.","source_ref":"Unit 6 — writing p90"},
+    {"id":"e9","unit_id":"en-story","text":"Who wrote 'The Old Man and the Sea'?","options":["Charles Dickens","Ernest Hemingway","Jane Austen","Mark Twain"],"answer_index":1,"explanation":"القصة المقررة من تأليف Ernest Hemingway.","source_ref":"Story unit"},
+    {"id":"e10","unit_id":"en-u4","text":"Unit 4 'Save and Shine' focuses mainly on:","options":["job interviews","environment and green actions","ancient Egypt","conditional sentences"],"answer_index":1,"explanation":"دروس الوحدة: Go Green، One Bag at a Time، Helping Our Community.","source_ref":"Unit 4 pp58–68"}
+  ]
+}

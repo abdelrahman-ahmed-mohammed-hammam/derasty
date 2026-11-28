@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% from "_components.html" import video_card, mindmap, flashcards with context %}
+{% block title %}{{ subject.title }} — مراجعة أولى ثانوي الترم الأول | دراستي{% endblock %}
+{% block description %}مراجعة {{ subject.title }} للصف الأول الثانوي الترم الأول: فيديوهات الشرح والتدريبات، اختبار NotebookLM، خريطة ذهنية وملصق، وملخص من الكتاب الرسمي.{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <p class="eyebrow">مسار المادة</p>
+  <h1>{{ subject.title }}</h1>
+  <p class="book-links">
+    <a class="link" href="{{ subject.book.url }}" target="_blank" rel="noopener noreferrer">📕 الكتاب الرسمي ({{ subject.book.pages }} صفحة) ↗</a>
+    {% if flow %}<a class="link" href="{{ flow.notebook_url }}" target="_blank" rel="noopener noreferrer">دفتر NotebookLM ↗</a>{% endif %}
+    {% if resource and resource.notebook_url and not flow %}<a class="link" href="{{ resource.notebook_url }}" target="_blank" rel="noopener noreferrer">دفتر NotebookLM ↗</a>{% endif %}
+  </p>
+</header>
+
+<nav class="toc" aria-label="أقسام المادة">
+  <a href="#flow">خطوات الدراسة</a>
+  <a href="#summary">الملخص</a>
+  <a href="#poster">الملصق والبطاقات</a>
+  <a href="#videos">كل الفيديو</a>
+  <a href="#units">وحدات المقرر</a>
+</nav>
+
+<section id="flow">
+  <div class="section-heading">
+    <h2>من الشرح إلى المراجعة</h2>
+    <span class="muted">أربع خطوات متتالية — اتبعها بالترتيب</span>
+  </div>
+
+  <div class="study-flow">
+    <article class="flow-step">
+      <div class="step-number">١</div>
+      <div>
+        <h3>شاهد الشرح</h3>
+        {% if flow_videos.explain %}
+          <p>{{ flow_videos.explain.title }} · {{ duration_text(flow_videos.explain.duration_seconds) }}</p>
+          <div class="step-actions">
+            <a class="btn btn-primary" href="{{ flow_videos.explain.watch_url }}" target="_blank" rel="noopener noreferrer">شاهد المحاضرة ↗</a>
+            <a class="btn btn-soft" href="{{ flow.notebook_url }}" target="_blank" rel="noopener noreferrer">مصادر الدفتر ↗</a>
+          </div>
+          <div class="step-video">
+            <iframe src="{{ flow_videos.explain.embed_url }}?rel=0" title="{{ flow_videos.explain.title }}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        {% else %}
+          <p class="muted">ابدأ بملخص المادة أدناه، ثم افتح دفتر NotebookLM لقراءة المصادر.</p>
+        {% endif %}
+      </div>
+    </article>
+
+    <article class="flow-step">
+      <div class="step-number">٢</div>
+      <div>
+        <h3>حلّ التدريبات</h3>
+        {% if flow_videos.train %}
+          <p>{{ flow_videos.train.title }} · {{ duration_text(flow_videos.train.duration_seconds) }}</p>
+          <div class="step-actions">
+            <a class="btn btn-primary" href="{{ flow_videos.train.watch_url }}" target="_blank" rel="noopener noreferrer">شاهد التدريبات ↗</a>
+            <a class="btn" href="{{ url_for('quiz_page', quiz_id=quiz.id) }}">تدريب محلي سريع ←</a>
+          </div>
+          <div class="step-video">
+            <iframe src="{{ flow_videos.train.embed_url }}?rel=0" title="{{ flow_videos.train.title }}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        {% else %}
+          <p>{{ flow.train_note or 'لا توجد محاضرة تدريبات منفصلة؛ حلّ الأسئلة المحلية ثم انتقل لاختبار NotebookLM.' }}</p>
+          <div class="step-actions"><a class="btn btn-primary" href="{{ url_for('quiz_page', quiz_id=quiz.id) }}">ابدأ التدريب ←</a></div>
+        {% endif %}
+      </div>
+    </article>
+
+    <article class="flow-step">
+      <div class="step-number">٣</div>
+      <div>
+        <h3>اختبر نفسك على NotebookLM</h3>
+        <p>{% if flow %}{{ flow.quiz_title }} · {{ flow.source_count }} مصادر · أُنشئ في {{ flow.generated_at }}{% else %}افتح دفتر المادة واستخدم أداة الاختبار فيه{% endif %}. التصحيح والتفسير داخل NotebookLM.</p>
+        <div class="step-actions">
+          {% if flow %}<a class="btn btn-primary" href="{{ flow.quiz_url }}" target="_blank" rel="noopener noreferrer">افتح اختبار NotebookLM ↗</a>{% endif %}
+          <a class="btn" href="{{ url_for('quiz_page', quiz_id=quiz.id) }}">اختبار محلي مصحّح فوراً ←</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="flow-step">
+      <div class="step-number">٤</div>
+      <div>
+        <h3>راجع الخريطة أو الملصق</h3>
+        <p>ارجع إلى هذه الخطوة وقت ما تحتاج مراجعة سريعة قبل الامتحان.</p>
+        <div class="artifact-links">
+          {% if flow %}<a href="{{ flow.mindmap_url }}" target="_blank" rel="noopener noreferrer">🗺️ {{ flow.mindmap_title }} ↗</a>{% endif %}
+          <a href="#poster">📌 الملصق المحلي ←</a>
+          <a href="#summary">📝 الملخص ←</a>
+        </div>
+        {% if subject.id == 'arabic' %}
+          <div class="step-video">
+            <img class="export-image" src="{{ url_for('static', filename='assets/arabic_notebooklm_mindmap.png') }}" alt="خريطة ذهنية مولّدة في NotebookLM لمقرر اللغة العربية">
+          </div>
+        {% endif %}
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="summary" class="prose-card">
+  <h2>ملخص المادة</h2>
+  <p>{{ resource.summary }}</p>
+  <small class="source-ref">📖 مبني على كتاب الطالب الرسمي {{ curriculum.academic_year }}</small>
+</section>
+
+<section id="poster" class="two-col">
+  <div class="prose-card">
+    <h2>ملصق المراجعة السريع</h2>
+    {% if poster_image %}
+    <figure class="poster-figure">
+      <img src="{{ url_for('static', filename=poster_image) }}" alt="ملصق مراجعة {{ subject.title }} من NotebookLM Studio">
+      <figcaption>مخطّط بياني من NotebookLM Studio</figcaption>
+    </figure>
+    {% endif %}
+    <ul class="poster-list">
+      {% for line in resource.poster %}<li>{{ line }}</li>{% endfor %}
+    </ul>
+    <small class="source-ref">📖 كل سطر مرتبط بمحتوى كتاب الطالب الرسمي</small>
+  </div>
+  <div class="prose-card">
+    <h2>الخريطة الذهنية المحلية</h2>
+    {{ mindmap(resource.mindmap) }}
+  </div>
+</section>
+
+<section class="prose-card">
+  <h2>بطاقات المراجعة</h2>
+  <p class="muted">اضغط على السؤال لعرض الإجابة.</p>
+  {{ flashcards(resource.flashcards) }}
+</section>
+
+<section id="videos">
+  <div class="section-heading">
+    <h2>كل فيديوهات المادة</h2>
+    <span class="muted">الأحدث ٢٠٢٧ أولاً · البقية من ملاحظات الدراسة</span>
+    <a class="link" href="{{ url_for('videos_page', subject=subject.id) }}">مكتبة الفيديو ←</a>
+  </div>
+  {% if videos %}
+  <div class="grid grid-videos">
+    {% for video in videos %}{{ video_card(video) }}{% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">لا توجد فيديوهات مرتبطة بهذه المادة بعد؛ استخدم المواد المحلية أعلاه.</p>
+  {% endif %}
+</section>
+
+<section id="units" class="prose-card">
+  <h2>وحدات المقرر</h2>
+  <div class="grid grid-units">
+    {% for unit in units %}
+    <article class="card unit-card">
+      <h3>{{ unit.title }}</h3>
+      {% if unit.get('lessons') %}<ol class="lesson-list">
+        {% for lesson in unit.lessons %}<li><span>{{ lesson.title }}</span>{% if lesson.page %}<small>ص{{ lesson.page }}</small>{% endif %}</li>{% endfor %}
+      </ol>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

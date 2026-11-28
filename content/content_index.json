@@ -1,0 +1,568 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-27T21:11:35+02:00",
+  "source_root": "الدراسة",
+  "source_files": [
+    "التاريخ.md",
+    "الرياضيات.md",
+    "العلوم المتكاملة.md",
+    "الفلسفة والمنطق.md",
+    "اللغة الإنجليزية.md",
+    "اللغة العربية.md"
+  ],
+  "stats": {
+    "files": 6,
+    "youtube_refs": 22,
+    "unique_ids": 22,
+    "duplicates": 0
+  },
+  "videos": [
+    {
+      "id": "upfONQqfXQY",
+      "embed_url": "https://www.youtube.com/embed/upfONQqfXQY",
+      "watch_url": "https://www.youtube.com/watch?v=upfONQqfXQY",
+      "original_src": "https://www.youtube.com/embed/upfONQqfXQY?si=e72t1UG1phblLA_a",
+      "source_file": "اللغة العربية.md",
+      "source_line": 9,
+      "source_heading": "مراجعة النحو",
+      "subject_id": "arabic",
+      "stage_ids": [
+        "october"
+      ],
+      "unit_id": "ar-nahw",
+      "title": "مراجعة نحو للصف الاول الثانوي الترم الاول",
+      "channel": "بتاع عربي",
+      "duration_seconds": 2400,
+      "content_type": "unit_explanation",
+      "verification": {
+        "status": "verified",
+        "method": "youtube_oembed",
+        "verified_at": "2026-11-27"
+      },
+      "notes": ""
+    },
+    {
+      "id": "DERlqoEE9F8",
+      "embed_url": "https://www.youtube.com/embed/DERlqoEE9F8",
+      "watch_url": "https://www.youtube.com/watch?v=DERlqoEE9F8",
+      "original_src": "https://www.youtube.com/embed/DERlqoEE9F8?si=TS-ePTf8f30FSj51",
+      "source_file": "اللغة العربية.md",
+      "source_line": 14,
+      "source_heading": "مراجعة البلاغة",
+      "subject_id": "arabic",
+      "stage_ids": [
+        "october"
+      ],
+      "unit_id": "ar-balagha",
+      "title": "مراجعة بلاغة للصف الأول الثانوي",
+      "channel": "بتاع عربي",
+      "duration_seconds": 1500,
+      "content_type": "unit_explanation",
+      "verification": {
+        "status": "verified",
+        "method": "youtube_oembed",
+        "verified_at": "2026-11-27"
+      },
+      "notes": ""
+    },
+    {
+      "id": "ynl8DmICc2o",
+      "embed_url": "https://www.youtube.com/embed/ynl8DmICc2o",
+      "watch_url": "https://www.youtube.com/watch?v=ynl8DmICc2o",
+      "original_src": "https://www.youtube.com/embed/ynl8DmICc2o?si=hmf4Qxc41WLVWIVU",
+      "source_file": "اللغة العربية.md",
+      "source_line": 16,
+      "source_heading": "مراجعة البلاغة",
+      "subject_id": "arabic",
+      "stage_ids": [
+        "october"
+      ],
+      "unit_id": "ar-balagha",
+      "title": "علم المعاني: الخبري والإنشائي، التوكيد، القصر",
+      "channel": "بتاع عربي",
+      "duration_seconds": 660,
+      "content_type": "unit_explanation",
+      "verification": {
+        "status": "verified",
+        "method": "youtube_oembed",
+        "verified_at": "2026-11-27"
+      },
+      "notes": ""
+    },
+    {
+      "id": "Gty1FtYmYbw",
+      "embed_url": "https://www.youtube.com/embed/Gty1FtYmYbw",
+      "watch_url": "https://www.youtube.com/watch?v=Gty1FtYmYbw",
+      "original_src": "https://www.youtube.com/embed/Gty1FtYmYbw?si=jj4u0EYydJ_vfvnG",
+      "source_file": "اللغة العربية.md",
+      "source_line": 21,
+      "source_heading": "مراجعة الأدب",
+      "subject_id": "arabic",
+      "stage_ids": [
+        "october"
+      ],
+      "unit_id": "ar-adab",
+      "title": "الأدب في العصر الجاهلي وصدر الإسلام والأموي",
+      "channel": "بتاع عربي",
+      "duration_seconds": 900,
+      "content_type": "unit_explanation",
+      "verification": {
+        "status": "verified",
+        "method": "youtube_oembed",
+        "verified_at": "2026-11-27"
+      },
+      "notes": ""
+    },
+    {
+      "id": "UeR5Nq07Qmo",
+      "embed_url": "https://www.youtube.com/embed/UeR5Nq07Qmo",
+      "watch_url": "https://www.youtube.com/watch?v=UeR5Nq07Qmo",
+      "original_src": "https://www.youtube.com/embed/UeR5Nq07Qmo?si=HcmDaKqnaSHdFcXr",
+      "source_file": "اللغة العربية.md",
+      "source_line": 26,
+      "source_heading": "مراجعة القصة",
+      "subject_id": "arabic",
+      "stage_ids": [
+        "october"
+      ],
+      "unit_id": "ar-story",
+      "title": "ملخص قصة عنترة (كاملًا) – الصف الأول الثانوي | الترم الأول 2025",
+      "channel": "Omar Yakout",
+      "duration_seconds": 3780,
+      "content_type": "unit_explanation",
+      "verification": {
+        "status": "verified",
+        "method": "youtube_oembed",
+        "verified_at": "2026-11-27"
+      },
+      "notes": "العنوان موسوم 2025؛ يُفضّل الفيديو المضاف ٢٠٢٧ لقصة عنترة."
+    },
+    {
+      "id": "UZr6V2PQ6ok",
+      "embed_url": "https://www.youtube.com/embed/UZr6V2PQ6ok",
+      "watch_url": "https://www.youtube.com/watch?v=UZr6V2PQ6ok",
+      "original_src": "https://www.youtube.com/embed/UZr6V2PQ6ok?si=z8m6ArnxJK2NneQH",
+      "source_file": "اللغة العربية.md",
+      "source_line": 31,
+      "source_heading": "فيديو مراجعة نوفمبر",
+      "subject_id": "arabic",
+      "stage_ids": [
+        "november"
+      ],
+      "unit_id": null,
+      "title": "مراجعة شهر نوفمبر – أولى ثانوي ٢٠٢٦",
+      "channel": "بسطتهالك",
+      "duration_seconds": 6300,
+      "content_type": "monthly_review",
+      "verification": {
+        "status": "verified",
+        "method": "youtube_oembed",
+        "verified_at": "2026-11-27"
+      },
+      "notes": ""
+    },
+    {
+      "id": "oesDXQtnu30",
+      "embed_url": "https://www.youtube.com/embed/oesDXQtnu30",
+      "watch_url": "https://www.youtube.com/watch?v=oesDXQtnu30",
+      "original_src": "https://www.youtube.com/embed/oesDXQtnu30?si=9JYiykiRFPOY4Xv7",
+      "source_file": "اللغة الإنجليزية.md",
+      "source_line": 9,
+      "source_heading": "معسكر نوفمبر",
+      "subject_id": "english",
+      "stage_ids": [
+        "november"
+      ],
+      "unit_id": null,
+      "title": "أقوى مراجعة انجليزي أولى ثانوي نوفمبر 2026",
+      "channel": "مستر عمرو رجب",
+      "duration_seconds": 3420,
+      "content_type": "bootcamp",
+      "verification": {
+        "status": "verified",
+        "method": "youtube_oembed",
+        "verified_at": "2026-11-27"
+      },
+      "notes": ""
+    },
+    {
+      "id": "e7wjwAdyHxE",
+      "embed_url": "https://www.youtube.com/embed/e7wjwAdyHxE",
+      "watch_url": "https://www.youtube.com/watch?v=e7wjwAdyHxE",
+      "original_src": "https://www.youtube.com/embed/e7wjwAdyHxE?si=gwLqoK2hyZmBXyc3",
+      "source_file": "اللغة الإنجليزية.md",
+      "source_line": 14,
+      "source_heading": "قواعد",
+      "subject_id": "english",
+      "stage_ids": [
+        "october"
+      ],
+      "unit_id": "en-grammar",
+      "title": "منهج الجرامر كله في ساعة ونص",
+      "channel": "مستر عمرو رجب",
+      "duration_seconds": 5760,
+      "content_type": "unit_explanation",
+      "verification": {
+        "status": "verified",
+        "method": "youtube_oembed",
+        "verified_at": "2026-11-27"
+      },
+      "notes": ""
+    },
+    {
+      "id": "8yp5bJN6M60",
+      "embed_url": "https://www.youtube.com/embed/8yp5bJN6M60",
+      "watch_url": "https://www.youtube.com/watch?v=8yp5bJN6M60",
+      "original_src": "https://www.youtube.com/embed/8yp5bJN6M60?si=XL1Syvaw8WKnv-dA",
+      "source_file": "اللغة الإنجليزية.md",
+      "source_line": 19,
+      "source_heading": "كلمات",
+      "subject_id": "english",
+      "stage_ids": [
+        "october"
+      ],
+      "unit_id": "en-vocabulary",
+      "title": "مراجعة كلمات المنهج بالكامل في فيديو واحد",
+      "channel": "مستر عمرو رجب",
+      "duration_seconds": 2820,
+      "content_type": "unit_explanation",
+      "verification": {
+        "status": "verified",
+        "method": "youtube_oembed",
+        "verified_at": "2026-11-27"
+      },
+      "notes": ""
+    },
+    {
+      "id": "WcLxGnFTwIg",
+      "embed_url": "https://www.youtube.com/embed/WcLxGnFTwIg",
+      "watch_url": "https://www.youtube.com/watch?v=WcLxGnFTwIg",
+      "original_src": "https://www.youtube.com/embed/WcLxGnFTwIg?si=Iv3-Sgtr-R8ChehP",
+      "source_file": "اللغة الإنجليزية.md",
+      "source_line": 24,
+      "source_heading": "قصة",
+      "subject_id": "english",
+      "stage_ids": [
+        "october"
+      ],
+      "unit_id": "en-story",
+      "title": "المراجعة النهائية قصة Old Man and the Sea",
+      "channel": "مستر عمرو رجب",
+      "duration_seconds": 1920,
+      "content_type": "unit_explanation",
+      "verification": {
+        "status": "verified",
+        "method": "youtube_oembed",
+        "verified_at": "2026-11-27"
+      },
+      "notes": ""
+    },
+    {
+      "id": "xPw7zORQbhw",
+      "embed_url": "https://www.youtube.com/embed/xPw7zORQbhw",
+      "watch_url": "https://www.youtube.com/watch?v=xPw7zORQbhw",
+      "original_src": "https://www.youtube.com/embed/xPw7zORQbhw?si=Axz3qwxSzslw4kTR",
+      "source_file": "اللغة الإنجليزية.md",
+      "source_line": 29,
+      "source_heading": "مقال & كتابة",
+      "subject_id": "english",
+      "stage_ids": [
+        "october"
+      ],
+      "unit_id": "en-writing",
+      "title": "أفضل طريقة لكتابة المقال – أولى/ثانية ثانوي",
+      "channel": "مستر عمرو رجب",
+      "duration_seconds": 960,
+      "content_type": "unit_explanation",
+      "verification": {
+        "status": "verified",
+        "method": "youtube_oembed",
+        "verified_at": "2026-11-27"
+      },
+      "notes": ""
+    },
+    {
+      "id": "N-EmT0ijaMA",
+      "embed_url": "https://www.youtube.com/embed/N-EmT0ijaMA",
+      "watch_url": "https://www.youtube.com/watch?v=N-EmT0ijaMA",
+      "original_src": "https://www.youtube.com/embed/N-EmT0ijaMA?si=u6PtYzrH83bngm7A",
+      "source_file": "اللغة الإنجليزية.md",
+      "source_line": 31,
+      "source_heading": "مقال & كتابة",
+      "subject_id": "english",
+      "stage_ids": [
+        "october"
+      ],
+      "unit_id": "en-writing",
+      "title": "شرح مهارات الكتابة Writing Skills",
+      "channel": "مستر عمرو رجب",
+      "duration_seconds": 2040,
+      "content_type": "unit_explanation",
+      "verification": {
+        "status": "verified",
+        "method": "youtube_oembed",
+        "verified_at": "2026-11-27"
+      },
+      "notes": ""
+    },
+    {
+      "id": "GSVGiCrVBNM",
+      "embed_url": "https://www.youtube.com/embed/GSVGiCrVBNM",
+      "watch_url": "https://www.youtube.com/watch?v=GSVGiCrVBNM",
+      "original_src": "https://www.youtube.com/embed/GSVGiCrVBNM?si=XjT-3xZsRtVUtLoK",
+      "source_file": "التاريخ.md",
+      "source_line": 8,
+      "source_heading": "مراجعة ليلة الامتحان",
+      "subject_id": "history",
+      "stage_ids": [
+        "midterm_review"
+      ],
+      "unit_id": null,
+      "title": "مراجعة ليلة الامتحان تاريخ أولى ثانوي الترم الأول 2026",
+      "channel": "MR NADER GEORGE",
+      "duration_seconds": 6720,
+      "content_type": "final_review",
+      "verification": {
+        "status": "verified",
+        "method": "youtube_oembed",
+        "verified_at": "2026-11-27"
+      },
+      "notes": "صُحّح عنوان القسم محلياً إلى «مراجعة ليلة الامتحان»؛ التصنيف من المحتوى."
+    },
+    {
+      "id": "D9o3RYPysk4",
+      "embed_url": "https://www.youtube.com/embed/D9o3RYPysk4",
+      "watch_url": "https://www.youtube.com/watch?v=D9o3RYPysk4",
+      "original_src": "https://www.youtube.com/embed/D9o3RYPysk4?si=-Wx-oT4iqVR7AhrJ",
+      "source_file": "العلوم المتكاملة.md",
+      "source_line": 4,
+      "source_heading": "الغلاف المائي",
+      "subject_id": "integrated_sciences",
+      "stage_ids": [
+        "october"
+      ],
+      "unit_id": "sci-hydrosphere",
+      "title": "شرح الغلاف المائي – الجزء الأول",
+      "channel": "د. أحمد الجوهري",
+      "duration_seconds": 11220,
+      "content_type": "unit_explanation",
+      "verification": {
+        "status": "verified",
+        "method": "youtube_oembed",
+        "verified_at": "2026-11-27"
+      },
+      "notes": ""
+    },
+    {
+      "id": "eWq52YHXHRA",
+      "embed_url": "https://www.youtube.com/embed/eWq52YHXHRA",
+      "watch_url": "https://www.youtube.com/watch?v=eWq52YHXHRA",
+      "original_src": "https://www.youtube.com/embed/eWq52YHXHRA?si=m8Y11i0dVNuTx1KZ",
+      "source_file": "العلوم المتكاملة.md",
+      "source_line": 6,
+      "source_heading": "الغلاف المائي",
+      "subject_id": "integrated_sciences",
+      "stage_ids": [
+        "october"
+      ],
+      "unit_id": "sci-hydrosphere",
+      "title": "شرح الغلاف المائي – الجزء الثاني",
+      "channel": "د. أحمد الجوهري",
+      "duration_seconds": 9900,
+      "content_type": "unit_explanation",
+      "verification": {
+        "status": "verified",
+        "method": "youtube_oembed",
+        "verified_at": "2026-11-27"
+      },
+      "notes": ""
+    },
+    {
+      "id": "gxNyQ73IMqo",
+      "embed_url": "https://www.youtube.com/embed/gxNyQ73IMqo",
+      "watch_url": "https://www.youtube.com/watch?v=gxNyQ73IMqo",
+      "original_src": "https://www.youtube.com/embed/gxNyQ73IMqo?si=JmtW9NTf6641qAd8",
+      "source_file": "العلوم المتكاملة.md",
+      "source_line": 11,
+      "source_heading": "الغلاف الجوي",
+      "subject_id": "integrated_sciences",
+      "stage_ids": [
+        "october"
+      ],
+      "unit_id": "sci-atmosphere",
+      "title": "شرح الغلاف الجوي كاملاً",
+      "channel": "د. أحمد الجوهري",
+      "duration_seconds": 8700,
+      "content_type": "unit_explanation",
+      "verification": {
+        "status": "verified",
+        "method": "youtube_oembed",
+        "verified_at": "2026-11-27"
+      },
+      "notes": ""
+    },
+    {
+      "id": "Ena5kJ4teKw",
+      "embed_url": "https://www.youtube.com/embed/Ena5kJ4teKw",
+      "watch_url": "https://www.youtube.com/watch?v=Ena5kJ4teKw",
+      "original_src": "https://www.youtube.com/embed/Ena5kJ4teKw?si=XW016li-H-ZFSgea",
+      "source_file": "العلوم المتكاملة.md",
+      "source_line": 16,
+      "source_heading": "مراجعة شهر نوفمبر",
+      "subject_id": "integrated_sciences",
+      "stage_ids": [
+        "november"
+      ],
+      "unit_id": null,
+      "title": "مراجعة شهر نوفمبر – العلوم المتكاملة",
+      "channel": "د. أحمد الجوهري",
+      "duration_seconds": 7080,
+      "content_type": "monthly_review",
+      "verification": {
+        "status": "verified",
+        "method": "youtube_oembed",
+        "verified_at": "2026-11-27"
+      },
+      "notes": ""
+    },
+    {
+      "id": "ziMA-lsWPH4",
+      "embed_url": "https://www.youtube.com/embed/ziMA-lsWPH4",
+      "watch_url": "https://www.youtube.com/watch?v=ziMA-lsWPH4",
+      "original_src": "https://www.youtube.com/embed/ziMA-lsWPH4?si=MVLNR2_Ppg91pLRy",
+      "source_file": "الرياضيات.md",
+      "source_line": 9,
+      "source_heading": "المراجعة الأساسية",
+      "subject_id": "math",
+      "stage_ids": [
+        "midterm_review"
+      ],
+      "unit_id": null,
+      "title": "مراجعة منهج الرياضيات أولي ثانوي بالكامل 2026",
+      "channel": "م. محمد خالد البقري",
+      "duration_seconds": 32820,
+      "content_type": "full_review",
+      "verification": {
+        "status": "verified",
+        "method": "youtube_oembed",
+        "verified_at": "2026-11-27"
+      },
+      "notes": ""
+    },
+    {
+      "id": "QihNxoGNhAM",
+      "embed_url": "https://www.youtube.com/embed/QihNxoGNhAM",
+      "watch_url": "https://www.youtube.com/watch?v=QihNxoGNhAM",
+      "original_src": "https://www.youtube.com/embed/QihNxoGNhAM?si=1bkbTnaeApk02BYd",
+      "source_file": "الرياضيات.md",
+      "source_line": 14,
+      "source_heading": "مراجعة أسئلة",
+      "subject_id": "math",
+      "stage_ids": [
+        "midterm_review"
+      ],
+      "unit_id": null,
+      "title": "مراجعة ليلة الامتحان رياضة أولى ثانوي الترم الأول",
+      "channel": "ذاكرلي رياضيات – مستر أحمد الفواخري",
+      "duration_seconds": 7740,
+      "content_type": "exam_review",
+      "verification": {
+        "status": "verified",
+        "method": "youtube_oembed",
+        "verified_at": "2026-11-27"
+      },
+      "notes": ""
+    },
+    {
+      "id": "y_06VjtwOpY",
+      "embed_url": "https://www.youtube.com/embed/y_06VjtwOpY",
+      "watch_url": "https://www.youtube.com/watch?v=y_06VjtwOpY",
+      "original_src": "https://www.youtube.com/embed/y_06VjtwOpY?si=zsU8N9xAw8cT7h99",
+      "source_file": "الفلسفة والمنطق.md",
+      "source_line": 9,
+      "source_heading": "المراجعة النهائية",
+      "subject_id": "philosophy_logic",
+      "stage_ids": [
+        "midterm_review"
+      ],
+      "unit_id": null,
+      "title": "مراجعة ليلة الامتحان فلسفة ومنطق 2026",
+      "channel": "فيلسوف مصر – مستر مصطفى محمود",
+      "duration_seconds": 9840,
+      "content_type": "final_review",
+      "verification": {
+        "status": "verified",
+        "method": "youtube_oembed",
+        "verified_at": "2026-11-27"
+      },
+      "notes": ""
+    },
+    {
+      "id": "MGryByuMYRk",
+      "embed_url": "https://www.youtube.com/embed/MGryByuMYRk",
+      "watch_url": "https://www.youtube.com/watch?v=MGryByuMYRk",
+      "original_src": "https://www.youtube.com/embed/MGryByuMYRk?si=_FtcDPS6HFTnidKb",
+      "source_file": "الفلسفة والمنطق.md",
+      "source_line": 14,
+      "source_heading": "حل 5 نماذج من كتاب الإمتحان",
+      "subject_id": "philosophy_logic",
+      "stage_ids": [
+        "midterm_review"
+      ],
+      "unit_id": null,
+      "title": "حل ٥ نماذج امتحانات شاملة – كتاب الامتحان",
+      "channel": "فيلسوف مصر – مستر مصطفى محمود",
+      "duration_seconds": 4200,
+      "content_type": "exam_solutions",
+      "verification": {
+        "status": "verified",
+        "method": "youtube_oembed",
+        "verified_at": "2026-11-27"
+      },
+      "notes": ""
+    },
+    {
+      "id": "2H4F4NMNG7E",
+      "embed_url": "https://www.youtube.com/embed/2H4F4NMNG7E",
+      "watch_url": "https://www.youtube.com/watch?v=2H4F4NMNG7E",
+      "original_src": "https://www.youtube.com/embed/2H4F4NMNG7E?si=sTR-PuM2cWUjof6P",
+      "source_file": "الفلسفة والمنطق.md",
+      "source_line": 16,
+      "source_heading": "حل 5 نماذج من كتاب الإمتحان",
+      "subject_id": "philosophy_logic",
+      "stage_ids": [
+        "midterm_review"
+      ],
+      "unit_id": null,
+      "title": "حل ٥ نماذج امتحانات شاملة – كتاب الامتحان",
+      "channel": "فيلسوف مصر – مستر مصطفى محمود",
+      "duration_seconds": 5040,
+      "content_type": "exam_solutions",
+      "verification": {
+        "status": "verified",
+        "method": "youtube_oembed",
+        "verified_at": "2026-11-27"
+      },
+      "notes": ""
+    }
+  ],
+  "unclassified": [],
+  "external_notebooks": [
+    {
+      "subject_id": "history",
+      "url": "https://notebook.google.com/notebook/f7c95d2c-f381-4f33-9762-64669b48fe06"
+    },
+    {
+      "subject_id": "philosophy_logic",
+      "url": "https://notebook.google.com/notebook/dc734f7d-c395-403e-88b0-30f858d16094"
+    },
+    {
+      "subject_id": "english",
+      "url": "https://notebook.google.com/notebook/3cbe048c-6388-4443-a4fe-45f020190b86"
+    },
+    {
+      "subject_id": "arabic",
+      "url": "https://notebook.google.com/notebook/a43ad314-1cbb-482f-8319-b267ecb765c7"
+    }
+  ]
+}

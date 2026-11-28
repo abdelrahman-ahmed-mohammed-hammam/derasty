@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}الصفحة غير موجودة — دراستي{% endblock %}
+{% block description %}الصفحة المطلوبة غير موجودة في منصة دراستي لمراجعة الصف الأول الثانوي الترم الأول.{% endblock %}
+{% block content %}
+<header class="page-header">
+  <p class="eyebrow">٤٠٤</p>
+  <h1>لم نجد هذه الصفحة</h1>
+  <p>ربما تغيّر الرابط أو أن المادة غير مضافة بعد.</p>
+  <a class="btn btn-primary" href="{{ url_for('home') }}">العودة إلى الرئيسية</a>
+</header>
+{% endblock %}

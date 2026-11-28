@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}خطأ مؤقت — دراستي{% endblock %}
+{% block description %}حدث خطأ مؤقت في منصة دراستي؛ يُرجى إعادة المحاولة.{% endblock %}
+{% block content %}
+<header class="page-header">
+  <p class="eyebrow">٥٠٠</p>
+  <h1>حدث خطأ مؤقت</h1>
+  <p>لم نستطع عرض هذه الصفحة الآن. المحتوى المحلي سليم؛ أعد المحاولة بعد قليل.</p>
+  <a class="btn btn-primary" href="{{ url_for('home') }}">العودة إلى الرئيسية</a>
+</header>
+{% endblock %}

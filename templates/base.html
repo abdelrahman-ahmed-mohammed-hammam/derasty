@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}دراستي — مراجعة أولى ثانوي{% endblock %}</title>
+  <meta name="description" content="{% block description %}دراستي: مراجعة الصف الأول الثانوي، الترم الأول، بالفيديو والاختبارات ومخرجات NotebookLM.{% endblock %}">
+  <meta name="author" content="عبدالرحمن أحمد محمد همام">
+  <meta name="language" content="Arabic">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#01162c">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <link rel="alternate" hreflang="ar" href="{{ canonical_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ canonical_url }}">
+
+  <meta property="og:site_name" content="دراستي">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.description() }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:image" content="{{ site_image }}">
+  <meta property="og:image:alt" content="خريطة ذهنية لمقرر اللغة العربية من مخرجات NotebookLM">
+  <meta property="og:image:width" content="1962">
+  <meta property="og:image:height" content="737">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ self.title() }}">
+  <meta name="twitter:description" content="{{ self.description() }}">
+  <meta name="twitter:image" content="{{ site_image }}">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "دراستي",
+    "url": {{ canonical_url|tojson }},
+    "description": {{ self.description()|tojson }},
+    "inLanguage": "ar",
+    "author": {"@type": "Person", "name": "عبدالرحمن أحمد محمد همام"}
+  }
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ url_for('home') }}">
+        <span class="brand-mark">د</span>
+        <span class="brand-text">دراستي<small>أولى ثانوي · الترم الأول</small></span>
+      </a>
+
+      <nav class="site-nav" aria-label="التنقل الرئيسي">
+        <a href="{{ url_for('home') }}">المواد</a>
+        <a href="{{ url_for('curriculum') }}">المنهج</a>
+        <a href="{{ url_for('stages_page') }}">المراحل</a>
+        <a href="{{ url_for('videos_page') }}">الفيديو</a>
+        <a href="{{ url_for('quiz_page', quiz_id=quizzes[0].id) }}">الاختبارات</a>
+        <a href="{{ url_for('sources') }}">المصادر</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>دراستي — صُنعت بواسطة <strong>عبدالرحمن أحمد محمد همام</strong> · المقرر الرسمي ٢٠٢٦/٢٠٢٧.</p>
+      <p class="muted">بدون حسابات أو تخزين محلي · واجهة واحدة · روابط NotebookLM والفيديو من المصادر نفسها.</p>
+    </div>
+  </footer>
+</body>
+</html>

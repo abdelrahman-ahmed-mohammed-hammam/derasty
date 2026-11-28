@@ -1,0 +1,51 @@
+{% macro video_card(video, compact=false) %}
+<article class="card video-card{% if compact %} compact{% endif %}">
+  <div class="video-frame">
+    <iframe src="{{ video.embed_url }}?rel=0"
+            title="{{ video.title }}"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <div class="card-body">
+    <h3>{{ video.title }}</h3>
+    <p class="muted">{{ subject_names[video.subject_id] }} · {{ content_type_names[video.content_type] }}{% if not compact and video.channel %} · {{ video.channel }}{% endif %}</p>
+    <div class="badges">
+      <span class="badge">{{ duration_text(video.duration_seconds) }}</span>
+      {% if video.is_new %}<span class="badge badge-new">جديد ٢٠٢٧</span>{% endif %}
+      {% for stage_id in video.stage_ids %}
+        {% set stage = stages | selectattr('id', 'equalto', stage_id) | first %}
+        {% if stage %}<span class="badge badge-stage">{{ stage.title }}</span>{% endif %}
+      {% endfor %}
+    </div>
+    {% if video.notes %}<p class="note">{{ video.notes }}</p>{% endif %}
+    <a class="link" href="{{ video.watch_url }}" target="_blank" rel="noopener noreferrer">فتح على يوتيوب ↗</a>
+  </div>
+</article>
+{% endmacro %}
+
+{% macro mindmap(nodes) %}
+<ul class="mindmap-list">
+  {% for node in nodes %}
+  <li>
+    <span class="mindmap-node">{{ node.title }}</span>
+    {% if node.children %}{{ mindmap(node.children) }}{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro flashcards(cards) %}
+<div class="flashcards">
+  {% for card in cards %}
+  <details class="flashcard">
+    <summary>{{ card.front }}</summary>
+    <div class="flashcard-back">
+      <p>{{ card.back }}</p>
+      {% if card.source_ref %}<small class="source-ref">📖 {{ card.source_ref }}</small>{% endif %}
+    </div>
+  </details>
+  {% endfor %}
+</div>
+{% endmacro %}
