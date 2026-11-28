@@ -40,13 +40,14 @@
   }
   </script>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <script src="{{ url_for('static', filename='js/sidebar.js') }}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 
   {% set current = request.endpoint %}
   <div class="app-shell">
-    <aside class="sidebar" aria-label="التنقل الرئيسي">
+    <aside id="app-sidebar" class="sidebar" aria-label="التنقل الرئيسي">
       <a class="brand" href="{{ url_for('home') }}">
         <span class="brand-mark">د</span>
         <span class="brand-text">دراستي<small>منصة المراجعة الدراسية</small></span>
@@ -70,8 +71,13 @@
       </div>
     </aside>
 
+    <div class="sidebar-backdrop" aria-hidden="true"></div>
+
     <div class="app-main">
       <header class="topbar">
+        <button class="sidebar-toggle" type="button" aria-controls="app-sidebar" aria-expanded="false" aria-label="إظهار القائمة">
+          <span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
         <div class="topbar-title">
           <small>دراستي / الصف الأول الثانوي</small>
           <strong>{% block page_label %}لوحة المواد{% endblock %}</strong>
