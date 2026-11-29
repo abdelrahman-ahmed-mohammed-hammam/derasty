@@ -353,7 +353,7 @@ details[open] .subject-toggle::before { content: "إخفاء"; }
 @media (max-width: 980px) {
   .app-shell { display: block; }
   .sidebar {
-    position: fixed; top: 0; bottom: 0; inset-inline-end: 0; z-index: 40;
+    position: fixed; top: 0; bottom: 0; inset-inline-start: 0; z-index: 40;
     width: min(310px, 88vw); height: 100vh; padding: 26px 22px;
     overflow-y: auto; box-shadow: -18px 0 44px rgba(0, 8, 20, .42);
     visibility: hidden; transform: translateX(100%);
