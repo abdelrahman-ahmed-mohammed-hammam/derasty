@@ -205,6 +205,8 @@ p { margin: 0 0 .85em; }
 }
 .badge-stage { color: var(--accent); }
 .badge-new { color: var(--good); border-color: rgba(120, 211, 162, .36); background: rgba(120, 211, 162, .1); font-weight: 700; }
+.badge-good { color: var(--good); border-color: rgba(120, 211, 162, .4); background: rgba(120, 211, 162, .12); font-weight: 700; }
+.badge-bad { color: var(--bad); border-color: rgba(255, 156, 141, .4); background: rgba(255, 156, 141, .1); font-weight: 700; }
 .badge-link { text-decoration: none; color: var(--accent); font-weight: 700; }
 .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
 .toc a {
@@ -327,9 +329,13 @@ details[open] .subject-toggle::before { content: "إخفاء"; }
 .corrections { display: grid; gap: 14px; }
 .correction.correct { border-inline-start: 3px solid var(--good); }
 .correction.wrong { border-inline-start: 3px solid var(--bad); }
-.correction h3 { font-size: 15px; }
-.answer-line { font-size: 13px; }
-.explanation { background: var(--surface-2); padding: 10px 14px; border-radius: 8px; font-size: 13px; }
+.correction h3 { font-size: 15px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.answer-line { font-size: 13px; margin-bottom: 12px; }
+.answer-line .picked { color: var(--accent); font-weight: 700; }
+.correction.correct .answer-line .picked { color: var(--good); }
+.answer-correct { color: var(--good); }
+.explanation { background: var(--surface-2); padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 8px; }
+.explanation strong, .source-ref strong { color: var(--text); }
 
 /* Sources */
 .source-list { list-style: none; padding: 0; }
@@ -353,7 +359,7 @@ details[open] .subject-toggle::before { content: "إخفاء"; }
 @media (max-width: 980px) {
   .app-shell { display: block; }
   .sidebar {
-    position: fixed; top: 0; bottom: 0; inset-inline-start: 0; z-index: 40;
+    position: fixed; top: 0; bottom: 0; right: 0; left: auto; z-index: 40;
     width: min(310px, 88vw); height: 100vh; padding: 26px 22px;
     overflow-y: auto; box-shadow: -18px 0 44px rgba(0, 8, 20, .42);
     visibility: hidden; transform: translateX(100%);

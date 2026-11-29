@@ -176,6 +176,14 @@ class QuizLogicTests(unittest.TestCase):
         self.assertTrue(weak)
         self.assertLessEqual(len(weak), 3)
 
+    def test_out_of_range_answers_are_ignored(self):
+        item = store.quizzes()[0]
+        result = quiz_logic.evaluate(item, {q["id"]: "99" for q in item["questions"]})
+        self.assertEqual(result["score"], 0)
+        self.assertTrue(all(d["chosen"] is None for d in result["details"]))
+        negative = quiz_logic.evaluate(item, {q["id"]: "-1" for q in item["questions"]})
+        self.assertTrue(all(d["chosen"] is None for d in negative["details"]))
+
 
 class WebTests(unittest.TestCase):
     @classmethod
@@ -207,6 +215,16 @@ class WebTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("10 / 10".encode(), response.data)
         self.assertIn("التصحيح التفصيلي".encode(), response.data)
+        self.assertIn("التفسير:".encode(), response.data)
+        self.assertIn("المرجع:".encode(), response.data)
+
+    def test_quiz_post_with_bad_values_still_shows_safe_correction(self):
+        item = store.quizzes()[0]
+        form = {q["id"]: "99" for q in item["questions"]}
+        response = self.client.post("/quiz/arabic_01", data=form)
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("لم تُختر إجابة صحيحة".encode(), response.data)
+        self.assertIn("الصحيح:".encode(), response.data)
 
     def test_subject_pages_show_real_notebooklm_links(self):
         for sid, flow in store.notebooklm()["subjects"].items():

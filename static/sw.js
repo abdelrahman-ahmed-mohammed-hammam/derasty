@@ -1,7 +1,15 @@
 /* Derasty offline shell. No backend calls: only same-origin pages and static files. */
-const CACHE_NAME = "derasty-v1";
+const VERSION = 3;
+const CACHE_NAME = "derasty-v" + VERSION;
 const CORE_ASSETS = [
   "/",
+  "/static/css/styles.css?v=" + VERSION,
+  "/static/js/sidebar.js?v=" + VERSION,
+  "/static/js/pwa.js?v=" + VERSION,
+  "/static/manifest.webmanifest?v=" + VERSION,
+  "/static/icons/favicon.svg?v=" + VERSION,
+  "/static/icons/icon-192.png?v=" + VERSION,
+  "/static/icons/icon-512.png?v=" + VERSION,
   "/static/css/styles.css",
   "/static/js/sidebar.js",
   "/static/js/pwa.js",
@@ -35,6 +43,14 @@ self.addEventListener("activate", function (event) {
   );
 });
 
+function cacheResponse(request, response) {
+  if (response && response.ok) {
+    const copy = response.clone();
+    caches.open(CACHE_NAME).then(function (cache) { cache.put(request, copy); });
+  }
+  return response;
+}
+
 self.addEventListener("fetch", function (event) {
   const request = event.request;
   if (request.method !== "GET") return;
@@ -45,11 +61,7 @@ self.addEventListener("fetch", function (event) {
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request).then(function (response) {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(function (cache) { cache.put(request, copy); });
-        }
-        return response;
+        return cacheResponse(request, response);
       }).catch(function () {
         return caches.match(request).then(function (cached) {
           return cached || caches.match("/");
@@ -60,14 +72,11 @@ self.addEventListener("fetch", function (event) {
   }
 
   event.respondWith(
-    caches.match(request).then(function (cached) {
-      if (cached) return cached;
-      return fetch(request).then(function (response) {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(function (cache) { cache.put(request, copy); });
-        }
-        return response;
+    fetch(request).then(function (response) {
+      return cacheResponse(request, response);
+    }).catch(function () {
+      return caches.match(request).then(function (cached) {
+        return cached || caches.match(request.url.split("?")[0]);
       });
     })
   );

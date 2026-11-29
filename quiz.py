@@ -13,6 +13,8 @@ def evaluate(quiz: dict, answers: dict[str, str]) -> dict:
         except (TypeError, ValueError):
             chosen = None
         correct = question["answer_index"]
+        if chosen is None or chosen < 0 or chosen >= len(question["options"]):
+            chosen = None
         is_correct = chosen == correct
         if is_correct:
             score += 1

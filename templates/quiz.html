@@ -19,10 +19,11 @@
 <section class="result-card" aria-live="polite">
   <h2>النتيجة: {{ result.score }} / {{ result.total }} ({{ result.percent }}٪)</h2>
   <p>{% if result.percent >= 80 %}أحسنت! راجع الإجابات الخاطئة فقط.{% elif result.percent >= 50 %}جيد؛ أعد قراءة الملصق والبطاقات ثم حاول مرة أخرى.{% else %}ابدأ بالملخص والخريطة الذهنية للمادة قبل إعادة الاختبار.{% endif %}</p>
+  <p class="muted">إجابات صحيحة: {{ result.score }} · إجابات تحتاج مراجعة: {{ result.total - result.score }}</p>
   {% if weak_units %}
   <p>أكثر الأجزاء التي تحتاج مراجعة:
     {% for unit in weak_units %}
-      <a class="badge badge-link" href="{{ url_for('subject_page', subject_id=result.subject_id) }}">{{ unit.title }}</a>
+      <a class="badge badge-link" href="{{ url_for('subject_page', subject_id=result.subject_id) }}#units">{{ unit.title }}</a>
     {% endfor %}
   </p>
   {% endif %}
@@ -37,15 +38,17 @@
   <h2>التصحيح التفصيلي</h2>
   {% for item in result.details %}
   <article class="card correction {% if item.is_correct %}correct{% else %}wrong{% endif %}">
-    <h3>{{ loop.index }}. {{ item.text }}</h3>
+    <h3>{{ loop.index }}. {{ item.text }}
+      <span class="badge {% if item.is_correct %}badge-good{% else %}badge-bad{% endif %}">{{ 'صحيح' if item.is_correct else 'يحتاج مراجعة' }}</span>
+    </h3>
     <p class="answer-line">
       إجابتك:
-      {% if item.chosen is none %}<span class="muted">لم تُختر إجابة</span>
-      {% else %}<span>{{ item.options[item.chosen] }}</span>{% endif %}
-      · الصحيح: <strong>{{ item.options[item.correct] }}</strong>
+      {% if item.chosen is none %}<span class="muted">لم تُختر إجابة صحيحة</span>
+      {% else %}<span class="picked">{{ item.options[item.chosen] }}</span>{% endif %}
+      <br>الصحيح: <strong class="answer-correct">{{ item.options[item.correct] }}</strong>
     </p>
-    {% if item.explanation %}<p class="explanation">{{ item.explanation }}</p>{% endif %}
-    {% if item.source_ref %}<small class="source-ref">📖 {{ item.source_ref }}</small>{% endif %}
+    {% if item.explanation %}<p class="explanation"><strong>التفسير:</strong> {{ item.explanation }}</p>{% endif %}
+    {% if item.source_ref %}<small class="source-ref">📖 المرجع: {{ item.source_ref }}</small>{% endif %}
   </article>
   {% endfor %}
 </section>
@@ -66,7 +69,7 @@
     <legend>{{ loop.index }}. {{ question.text }}</legend>
     {% for option in question.options %}
     <label class="option">
-      <input type="radio" name="{{ question.id }}" value="{{ loop.index0 }}" required>
+      <input type="radio" name="{{ question.id }}" value="{{ loop.index0 }}">
       <span>{{ option }}</span>
     </label>
     {% endfor %}
