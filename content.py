@@ -142,6 +142,14 @@ def poster_image_for(subject_id: str) -> str | None:
     return f"assets/{filename}" if (ASSETS_DIR / filename).is_file() else None
 
 
+def poster_thumb_for(subject_id: str) -> str | None:
+    """Small local copy for lists and galleries; falls back to the full poster."""
+    thumb = f"{subject_id}_poster_thumb.webp"
+    if (ASSETS_DIR / thumb).is_file():
+        return f"assets/{thumb}"
+    return poster_image_for(subject_id)
+
+
 def quizzes() -> list[dict]:
     result = []
     for path in sorted(QUIZ_DIR.glob("*.json")):

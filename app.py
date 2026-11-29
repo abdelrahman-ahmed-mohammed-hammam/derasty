@@ -31,6 +31,8 @@ def inject_globals() -> dict:
         "subject_names": store.SUBJECTS,
         "content_type_names": store.CONTENT_TYPES,
         "subjects": curriculum["subjects"],
+        "posters_by_subject": {sid: store.poster_image_for(sid) for sid in store.SUBJECTS},
+        "poster_thumbs": {sid: store.poster_thumb_for(sid) for sid in store.SUBJECTS},
         "curriculum": curriculum,
         "stages": store.stages(),
         "quizzes": quizzes,

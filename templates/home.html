@@ -45,6 +45,13 @@
           <a class="btn btn-small" href="{{ url_for('videos_page', subject=subject.id) }}">مكتبة الفيديو</a>
         </div>
 
+        {% if poster_thumbs[subject.id] %}
+        <figure class="poster-figure subject-poster">
+          <img src="{{ url_for('static', filename=poster_thumbs[subject.id]) }}" alt="ملصق مراجعة {{ subject.title }} من NotebookLM Studio" loading="lazy">
+          <figcaption>مخطّط بياني من NotebookLM Studio — صورة محلية</figcaption>
+        </figure>
+        {% endif %}
+
         <div class="section-heading compact">
           <h3>الفيديوهات المرتبطة</h3>
           <span class="muted">الأحدث أولاً</span>

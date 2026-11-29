@@ -41,6 +41,19 @@
 </section>
 
 <section class="prose-card">
+  <h2>ملصقات NotebookLM Studio — صور محلية</h2>
+  <p class="muted">مخطّطات بيانية مُنزَّلة من NotebookLM Studio ومحفوظة داخل المشروع؛ تُعرض هنا كصور مباشرة لا كروابط خارجية. الرياضيات بدون صورة ملصق عن قصد.</p>
+  <div class="poster-gallery">
+    {% for sid, poster in posters_by_subject.items() if poster %}
+    <figure class="poster-figure">
+      <img src="{{ url_for('static', filename=poster_thumbs[sid]) }}" alt="ملصق مراجعة {{ subject_names[sid] }} من NotebookLM Studio" loading="lazy">
+      <figcaption><a class="link" href="{{ url_for('subject_page', subject_id=sid) }}">{{ subject_names[sid] }}</a></figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="prose-card">
   <h2>فهرس المحتوى المحلي</h2>
   <div class="table-scroll">
   <table class="data-table">

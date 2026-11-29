@@ -84,6 +84,16 @@ class ContentTests(unittest.TestCase):
                 self.assertTrue(asset.is_file())
                 self.assertGreater(asset.stat().st_size, 100_000)
 
+    def test_poster_thumbnails_exist_except_math(self):
+        for sid in store.SUBJECTS:
+            with self.subTest(subject=sid):
+                thumb = store.poster_thumb_for(sid)
+                if sid == "math":
+                    self.assertIsNone(thumb)
+                    continue
+                self.assertEqual(thumb, f"assets/{sid}_poster_thumb.webp")
+                self.assertTrue((ROOT / "static" / thumb).is_file())
+
     def test_quiz_sources(self):
         for item in store.quizzes():
             with self.subTest(quiz=item["id"]):
@@ -301,6 +311,19 @@ class WebTests(unittest.TestCase):
         response = self.client.get("/subject/arabic")
         self.assertIn(b"assets/arabic_poster.png", response.data)
         self.assertIn("مخطّط بياني من NotebookLM Studio".encode(), response.data)
+
+    def test_posters_are_embedded_directly_on_home_and_sources(self):
+        home = self.client.get("/").get_data(as_text=True)
+        sources = self.client.get("/sources").get_data(as_text=True)
+        self.assertIn('class="poster-figure subject-poster"', home)
+        self.assertIn('class="poster-gallery"', sources)
+        for sid in store.SUBJECTS:
+            with self.subTest(subject=sid):
+                thumb = store.poster_thumb_for(sid)
+                if thumb:
+                    self.assertIn(thumb, sources)
+                else:
+                    self.assertNotIn(f"{sid}_poster_thumb", sources)
 
     def test_no_local_storage_or_accounts(self):
         forbidden = ("localStorage", "sessionStorage", "login", "register")
