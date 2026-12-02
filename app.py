@@ -2,6 +2,9 @@
 
 Runs entirely from local JSON files. No database, no accounts, no browser storage,
 no third-party frontend framework, no network access at request time.
+
+The whole experience lives on one page. Legacy URLs are redirected to the matching
+section so old bookmarks keep working without duplicating the interface.
 """
 from __future__ import annotations
 
@@ -9,7 +12,7 @@ import logging
 import os
 from datetime import date
 
-from flask import Flask, Response, abort, render_template, request, url_for
+from flask import Flask, Response, abort, redirect, render_template, request, url_for
 
 import content as store
 import quiz as quiz_logic
@@ -20,6 +23,93 @@ logging.basicConfig(
     format="%(asctime)s %(levelname)s %(name)s: %(message)s",
 )
 logger = logging.getLogger("derasty")
+
+
+def _subject_views() -> list[dict]:
+    """Everything needed to render a subject panel, in one place."""
+    views = []
+    for subject in store.curriculum()["subjects"]:
+        subject_id = subject["id"]
+        views.append({
+            **subject,
+            "resource": store.resource_for(subject_id),
+            "flow": store.notebooklm_for(subject_id),
+            "quiz": store.quiz_for(subject_id),
+            "videos": store.videos_for_subject(subject_id),
+            "all_units": store.units(subject_id),
+            "poster_image": store.poster_image_for(subject_id),
+            "poster_thumb": store.poster_thumb_for(subject_id),
+            "flow_videos": store.flow_videos(subject_id),
+        })
+    return views
+
+
+def _stage_views() -> list[dict]:
+    views = []
+    for stage in store.stages():
+        videos = store.videos_for_stage(stage["id"])
+        subject_ids = sorted(
+            {video["subject_id"] for video in videos},
+            key=lambda item: list(store.SUBJECTS).index(item),
+        )
+        views.append({
+            **stage,
+            "video_count": len(videos),
+            "subject_ids": subject_ids,
+            "minutes": round(sum(video["duration_seconds"] for video in videos) / 60),
+        })
+    return views
+
+
+def _page_context(
+    *,
+    active_subject_id: str | None = None,
+    active_quiz_id: str | None = None,
+    result: dict | None = None,
+    weak: list[str] | None = None,
+    selected_stage: str | None = None,
+    selected_type: str | None = None,
+) -> dict:
+    subject_views = _subject_views()
+    subject_ids = [subject["id"] for subject in subject_views]
+    if active_subject_id not in subject_ids:
+        active_subject_id = subject_ids[0]
+
+    quizzes = store.quizzes()
+    quiz_ids = [item["id"] for item in quizzes]
+    if active_quiz_id not in quiz_ids:
+        active_quiz_id = quiz_ids[0]
+    active_quiz = next(item for item in quizzes if item["id"] == active_quiz_id)
+
+    stage_ids = [stage["id"] for stage in store.stages()]
+    if selected_stage not in stage_ids:
+        selected_stage = ""
+    if selected_type not in store.CONTENT_TYPES:
+        selected_type = ""
+
+    unit_labels = {unit["id"]: unit["title"] for unit in store.units(active_quiz["subject_id"])}
+    weak_units = [
+        {"id": unit_id, "title": unit_labels.get(unit_id, unit_id)}
+        for unit_id in (weak or [])
+    ]
+
+    videos = store.videos()
+    return {
+        "subject_views": subject_views,
+        "subject_views_by_id": {subject["id"]: subject for subject in subject_views},
+        "stage_views": _stage_views(),
+        "videos": videos,
+        "active_subject_id": active_subject_id,
+        "active_quiz": active_quiz,
+        "active_quiz_id": active_quiz["id"],
+        "result": result,
+        "weak_units": weak_units,
+        "selected_stage": selected_stage,
+        "selected_type": selected_type,
+        "total_minutes": round(sum(video["duration_seconds"] for video in videos) / 60),
+        "index": store.content_index(),
+        "extra": store.extra_videos(),
+    }
 
 
 @app.context_processor
@@ -38,15 +128,17 @@ def inject_globals() -> dict:
         "quizzes": quizzes,
         "notebooklm": store.notebooklm(),
         "resources": store.resources(),
-        "canonical_url": request.base_url,
+        "canonical_url": url_for("home", _external=True),
         "site_image": url_for("static", filename="assets/arabic_notebooklm_mindmap.png", _external=True),
         "duration_text": store.duration_text,
         "new_video_count": len(store.new_videos()),
         "stats": {
             "videos": len(videos),
             "lessons": store.all_lessons_count(),
+            "units": sum(len(subject.get("units", [])) for subject in curriculum["subjects"]),
             "quizzes": len(quizzes),
-            "minutes": round(sum(v["duration_seconds"] for v in videos) / 60),
+            "questions": sum(len(item["questions"]) for item in quizzes),
+            "minutes": round(sum(video["duration_seconds"] for video in videos) / 60),
         },
     }
 
@@ -72,112 +164,80 @@ def get_quiz_or_404(quiz_id: str) -> dict:
     return found
 
 
+def _home_url(params: dict | None = None, anchor: str = "") -> str:
+    url = url_for("home", **(params or {}))
+    return f"{url}#{anchor}" if anchor else url
+
+
 @app.get("/")
 def home():
-    """الصفحة ١ — الرئيسية."""
+    """الصفحة الوحيدة — كل المواد والمنهج والفيديو والاختبار والمصادر."""
     return render_template(
-        "home.html",
-        videos_by_subject={sid: store.videos_for_subject(sid) for sid in store.SUBJECTS},
+        "index.html",
+        **_page_context(
+            active_subject_id=request.args.get("subject"),
+            active_quiz_id=request.args.get("quiz"),
+            selected_stage=request.args.get("stage"),
+            selected_type=request.args.get("type"),
+        ),
     )
 
 
 @app.get("/curriculum")
 def curriculum():
-    """الصفحة ٢ — المنهج الكامل."""
-    return render_template("curriculum.html", curriculum=store.curriculum())
+    """رابط قديم — ينتقل إلى قسم المنهج داخل الصفحة الواحدة."""
+    return redirect(_home_url(anchor="curriculum"), code=301)
 
 
 @app.get("/subject/<subject_id>")
 def subject_page(subject_id: str):
-    """الصفحة ٣ — صفحة المادة."""
+    """رابط قديم — يفتح بطاقة المادة داخل الصفحة الواحدة."""
     subject = get_subject_or_404(subject_id)
-    return render_template(
-        "subject.html",
-        subject=subject,
-        resource=store.resource_for(subject_id),
-        videos=store.videos_for_subject(subject_id),
-        quiz=store.quiz_for(subject_id),
-        units=store.units(subject_id),
-        flow=store.notebooklm_for(subject_id),
-        flow_videos=store.flow_videos(subject_id),
-        poster_image=store.poster_image_for(subject_id),
-    )
+    return redirect(_home_url({"subject": subject["id"]}, "subjects"), code=302)
 
 
 @app.get("/stages")
 def stages_page():
-    """الصفحة ٤ — مراحل المراجعة (أكتوبر / نوفمبر / منتصف العام)."""
-    return render_template("stages.html")
+    """رابط قديم — ينتقل إلى خطة المراحل."""
+    return redirect(_home_url(anchor="stages"), code=301)
 
 
 @app.get("/stage/<stage_id>")
 def stage_page(stage_id: str):
-    """الصفحة ٥ — مراجعة مرحلة واحدة."""
+    """رابط قديم — يفتح مكتبة الفيديو مصفّاة بالمرحلة."""
     stage = get_stage_or_404(stage_id)
-    videos = store.videos_for_stage(stage_id)
-    subject_ids = sorted({v["subject_id"] for v in videos}, key=lambda s: list(store.SUBJECTS).index(s))
-    return render_template(
-        "stage.html",
-        stage=stage,
-        videos=videos,
-        subject_ids=subject_ids,
-    )
+    return redirect(_home_url({"stage": stage["id"]}, "videos"), code=302)
 
 
 @app.get("/videos")
 def videos_page():
-    """الصفحة ٦ — مكتبة الفيديو القابلة للتصفية."""
-    subject_id = request.args.get("subject", "")
-    stage_id = request.args.get("stage", "")
-    content_type = request.args.get("type", "")
-    videos = store.videos()
-    if subject_id in store.SUBJECTS:
-        videos = [v for v in videos if v["subject_id"] == subject_id]
-    if store.stage(stage_id):
-        videos = [v for v in videos if stage_id in v["stage_ids"]]
-    if content_type in store.CONTENT_TYPES:
-        videos = [v for v in videos if v["content_type"] == content_type]
-    return render_template(
-        "videos.html",
-        videos=videos,
-        selected_subject=subject_id,
-        selected_stage=stage_id,
-        selected_type=content_type,
-        total_minutes=round(sum(v["duration_seconds"] for v in videos) / 60),
-    )
-
-
-@app.route("/quiz/<quiz_id>", methods=["GET", "POST"])
-def quiz_page(quiz_id: str):
-    """الصفحة ٧ — الاختبار مع تصحيح فوري وتفسير موثّق."""
-    selected = get_quiz_or_404(quiz_id)
-    result = None
-    weak = []
-    if request.method == "POST":
-        answers = {q["id"]: request.form.get(q["id"], "") for q in selected["questions"]}
-        result = quiz_logic.evaluate(selected, answers)
-        weak = quiz_logic.weak_units(result)
-    unit_labels = {u["id"]: u["title"] for u in store.units(selected["subject_id"])}
-    return render_template(
-        "quiz.html",
-        quiz=selected,
-        quizzes=store.quizzes(),
-        result=result,
-        weak_units=[{"id": u, "title": unit_labels.get(u, u)} for u in weak],
-        unit_labels=unit_labels,
-        flow=store.notebooklm_for(selected["subject_id"]),
-    )
+    """رابط قديم — ينتقل إلى مكتبة الفيديو."""
+    return redirect(_home_url(anchor="videos"), code=301)
 
 
 @app.get("/sources")
 def sources():
-    """الصفحة ٨ — المصادر والتوثيق."""
+    """رابط قديم — ينتقل إلى قسم المصادر والتوثيق."""
+    return redirect(_home_url(anchor="sources"), code=301)
+
+
+@app.route("/quiz/<quiz_id>", methods=["GET", "POST"])
+def quiz_page(quiz_id: str):
+    """اختيار اختبار أو تصحيحه؛ العرض يظل داخل الصفحة الواحدة."""
+    selected = get_quiz_or_404(quiz_id)
+    if request.method == "GET":
+        return redirect(_home_url({"quiz": selected["id"]}, "quiz"), code=302)
+
+    answers = {question["id"]: request.form.get(question["id"], "") for question in selected["questions"]}
+    result = quiz_logic.evaluate(selected, answers)
     return render_template(
-        "sources.html",
-        curriculum=store.curriculum(),
-        index=store.content_index(),
-        resources=store.resources(),
-        extra=store.extra_videos(),
+        "index.html",
+        **_page_context(
+            active_subject_id=selected["subject_id"],
+            active_quiz_id=selected["id"],
+            result=result,
+            weak=quiz_logic.weak_units(result),
+        ),
     )
 
 
@@ -204,17 +264,13 @@ def robots_txt():
 @app.get("/sitemap.xml")
 def sitemap_xml():
     today = date.today().isoformat()
-    urls = [("/", "1.0")]
-    urls.extend((f"/subject/{sid}", "0.9") for sid in store.SUBJECTS)
-    urls.extend((f"/quiz/{item['id']}", "0.7") for item in store.quizzes())
-    urls.extend((f"/stage/{stage['id']}", "0.6") for stage in store.stages())
-    urls.extend((path, "0.5") for path in ("/curriculum", "/stages", "/videos", "/sources"))
-    entries = "\n".join(
-        f"  <url><loc>{url_for('home', _external=True).rstrip('/')}{path}</loc>"
-        f"<lastmod>{today}</lastmod><priority>{priority}</priority></url>"
-        for path, priority in urls
+    location = url_for("home", _external=True)
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"  <url><loc>{location}</loc><lastmod>{today}</lastmod><priority>1.0</priority></url>\n"
+        "</urlset>\n"
     )
-    xml = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}\n</urlset>\n'
     return Response(xml, mimetype="application/xml; charset=utf-8")
 
 

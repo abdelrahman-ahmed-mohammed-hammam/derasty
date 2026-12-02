@@ -8,7 +8,7 @@
   <meta name="author" content="عبدالرحمن أحمد محمد همام">
   <meta name="language" content="Arabic">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#031427">
+  <meta name="theme-color" content="#02111f">
   <link rel="canonical" href="{{ canonical_url }}">
   <link rel="alternate" hreflang="ar" href="{{ canonical_url }}">
   <link rel="alternate" hreflang="x-default" href="{{ canonical_url }}">
@@ -39,63 +39,60 @@
     "author": {"@type": "Person", "name": "عبدالرحمن أحمد محمد همام"}
   }
   </script>
-  <link rel="icon" href="{{ url_for('static', filename='icons/favicon.svg') }}?v=3" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}?v=3">
-  <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}?v=3">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}?v=3">
-  <script src="{{ url_for('static', filename='js/sidebar.js') }}?v=3" defer></script>
-  <script src="{{ url_for('static', filename='js/pwa.js') }}?v=3" data-sw-url="{{ url_for('service_worker') }}" defer></script>
+  <link rel="icon" href="{{ url_for('static', filename='icons/favicon.svg') }}?v=4" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}?v=4">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}?v=4">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}?v=4">
+  <script src="{{ url_for('static', filename='js/app.js') }}?v=4" defer></script>
+  <script src="{{ url_for('static', filename='js/pwa.js') }}?v=4" data-sw-url="{{ url_for('service_worker') }}" defer></script>
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
   <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
 
-  {% set current = request.endpoint %}
-  <div class="app-shell">
-    <aside id="app-sidebar" class="sidebar" aria-label="التنقل الرئيسي">
-      <div class="sidebar-top">
-        <a class="brand" href="{{ url_for('home') }}">
-          <span class="brand-mark">د</span>
-          <span class="brand-text">دراستي<small>منصة المراجعة الدراسية</small></span>
-        </a>
-        <button class="sidebar-close" type="button" aria-label="إخفاء القائمة">×</button>
-      </div>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ url_for('home') }}#home" aria-label="دراستي — العودة إلى البداية">
+        <span class="brand-mark" aria-hidden="true">د</span>
+        <span class="brand-copy"><strong>دراستي</strong><small>منصة المراجعة الدراسية</small></span>
+      </a>
 
-      <div class="side-group">
-        <p class="side-label">القائمة الرئيسية</p>
-        <nav class="side-nav" aria-label="أقسام المنصة">
-          <a class="{% if current in ['home', 'subject_page'] %}active{% endif %}" href="{{ url_for('home') }}"><span class="nav-icon">▦</span>المواد</a>
-          <a class="{% if current == 'curriculum' %}active{% endif %}" href="{{ url_for('curriculum') }}"><span class="nav-icon">▤</span>المنهج</a>
-          <a class="{% if current in ['stages_page', 'stage_page'] %}active{% endif %}" href="{{ url_for('stages_page') }}"><span class="nav-icon">◷</span>المراحل</a>
-          <a class="{% if current == 'videos_page' %}active{% endif %}" href="{{ url_for('videos_page') }}"><span class="nav-icon">▶</span>الفيديو</a>
-          <a class="{% if current == 'quiz_page' %}active{% endif %}" href="{{ url_for('quiz_page', quiz_id=quizzes[0].id) }}"><span class="nav-icon">✓</span>الاختبارات</a>
-          <a class="{% if current == 'sources' %}active{% endif %}" href="{{ url_for('sources') }}"><span class="nav-icon">◇</span>المصادر</a>
-        </nav>
-      </div>
+      <nav class="main-nav" id="primary-nav" aria-label="أقسام المنصة">
+        <a href="{{ url_for('home') }}#subjects">المواد</a>
+        <a href="{{ url_for('home') }}#curriculum">المنهج</a>
+        <a href="{{ url_for('home') }}#stages">المراحل</a>
+        <a href="{{ url_for('home') }}#videos">الفيديو</a>
+        <a href="{{ url_for('home') }}#quiz">الاختبار</a>
+        <a href="{{ url_for('home') }}#sources">المصادر</a>
+        <p class="nav-mobile-note">إعداد: عبدالرحمن أحمد محمد همام</p>
+      </nav>
 
-      <div class="sidebar-foot">
-        <span class="side-badge">الصف الأول الثانوي</span>
-        <span>الترم الأول · ٢٠٢٦/٢٠٢٧</span>
-      </div>
-    </aside>
-
-    <div class="sidebar-backdrop" aria-hidden="true"></div>
-
-    <div class="app-main">
-      <header class="topbar">
-        <button class="sidebar-toggle" type="button" aria-controls="app-sidebar" aria-expanded="false" aria-label="إظهار القائمة">
+      <div class="header-end">
+        <span class="author-chip"><span>إعداد</span><strong>عبدالرحمن أحمد محمد همام</strong></span>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="إظهار قائمة الأقسام">
           <span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
         </button>
-        <div class="topbar-title">
-          <small>دراستي / الصف الأول الثانوي</small>
-          <strong>{% block page_label %}لوحة المواد{% endblock %}</strong>
-        </div>
-        <div class="topbar-meta"><span class="status-dot"></span> المقرر الرسمي ٢٠٢٦/٢٠٢٧</div>
-      </header>
-
-      <main id="main" class="content">
-        {% block content %}{% endblock %}
-      </main>
+      </div>
     </div>
-  </div>
+  </header>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <dialog class="video-dialog" id="video-dialog" aria-labelledby="video-dialog-title">
+    <div class="dialog-head">
+      <h2 id="video-dialog-title">فيديو المراجعة</h2>
+      <button class="dialog-close" type="button" data-video-close aria-label="إغلاق الفيديو">×</button>
+    </div>
+    <div class="dialog-player" id="video-dialog-player"></div>
+    <div class="dialog-foot">
+      <p class="muted">المشاهدة عبر YouTube. أغلق النافذة لإيقاف التشغيل.</p>
+      <a class="btn btn-small" id="video-dialog-link" href="#" target="_blank" rel="noopener noreferrer">فتح على يوتيوب ↗</a>
+    </div>
+  </dialog>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="العودة إلى أعلى الصفحة">↑</button>
 </body>
 </html>

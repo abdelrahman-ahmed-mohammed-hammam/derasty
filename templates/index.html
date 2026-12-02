@@ -1,0 +1,620 @@
+{% extends "base.html" %}
+{% from "_components.html" import video_card, mindmap, flashcards with context %}
+{% block title %}دراستي — مراجعة الصف الأول الثانوي الترم الأول{% endblock %}
+{% block description %}منصة دراستي: مراجعة الصف الأول الثانوي الترم الأول ٢٠٢٦/٢٠٢٧ في صفحة واحدة — مواد، منهج، مراحل، فيديوهات موثّقة، اختبارات بتصحيح فوري، ومصادر NotebookLM.{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+{% set hero_subject = subject_views[0] %}
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="author-hero"><span class="author-dot" aria-hidden="true"></span> إعداد الطالب <strong>عبدالرحمن أحمد محمد همام</strong></p>
+      <p class="eyebrow">الصف الأول الثانوي · الترم الأول · ٢٠٢٦/٢٠٢٧</p>
+      <h1 id="hero-title">مراجعتك كلها في <span>صفحة واحدة</span>.</h1>
+      <p class="hero-lead">ست مواد، ومنهج كامل، وفيديوهات موثّقة، واختبارات بتصحيح فوري — مرتّبة في مسار واحد يبدأ من المادة وينتهي بالمراجعة.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-large" href="#subjects">اختر مادتك وابدأ</a>
+        <a class="btn btn-ghost btn-large" href="#quiz">اختبر نفسك الآن</a>
+      </div>
+      <div class="hero-checks" aria-label="مزايا المنصة">
+        <span>✓ كتب رسمية ٢٠٢٦/٢٠٢٧</span>
+        <span>✓ تصحيح فوري</span>
+        <span>✓ بدون حسابات</span>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <span class="hero-orbit orbit-one"></span>
+      <span class="hero-orbit orbit-two"></span>
+      <article class="hero-preview">
+        <div class="hero-preview-top">
+          <span class="status-dot"></span>
+          <span>المقرر الرسمي</span>
+          <span class="mini-pill">{{ hero_subject.title }}</span>
+        </div>
+        <div class="hero-preview-image">
+          {% if hero_subject.poster_thumb %}
+          <img src="{{ url_for('static', filename=hero_subject.poster_thumb) }}" alt="">
+          {% else %}
+          <span class="math-glyph">∑</span>
+          {% endif %}
+        </div>
+        <div class="hero-preview-body">
+          <p class="eyebrow">مسار المادة</p>
+          <strong>من الشرح إلى الاختبار</strong>
+          <ol class="mini-steps">
+            <li><span>١</span> شاهد الشرح</li>
+            <li><span>٢</span> حلّ التدريبات</li>
+            <li><span>٣</span> اختبر نفسك</li>
+          </ol>
+        </div>
+      </article>
+      <span class="floating-chip floating-a">{{ stats.videos }} فيديو موثّق</span>
+      <span class="floating-chip floating-b">تصحيح فوري</span>
+    </div>
+  </div>
+
+  <div class="hero-stats" aria-label="ملخص المنصة">
+    <div class="stat"><strong>{{ subjects | length }}</strong><span>مواد دراسية</span></div>
+    <div class="stat"><strong>{{ stats.videos }}</strong><span>فيديو موثّق</span></div>
+    <div class="stat"><strong>{{ stats.questions }}</strong><span>سؤال مصحّح</span></div>
+    <div class="stat"><strong>{{ stats.lessons }}</strong><span>درس في المنهج</span></div>
+  </div>
+</section>
+
+<section class="section section-subjects" id="subjects" aria-labelledby="subjects-title" data-active-subject="{{ active_subject_id }}">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">اختر مادتك</p>
+      <h2 id="subjects-title">ست مواد، ومسار واضح لكل واحدة</h2>
+      <p>اضغط على بطاقة المادة لتفتح ملخصها وخطة مراجعتها وفيديوهاتها ووحداتها، دون مغادرة الصفحة.</p>
+    </div>
+    <span class="section-hint">كل شيء في مكانه</span>
+  </div>
+
+  <div class="subject-tabs" role="tablist" aria-label="المواد الدراسية">
+    {% for sv in subject_views %}
+    {% set is_active = sv.id == active_subject_id %}
+    <button class="subject-card{% if is_active %} is-active{% endif %}" type="button"
+            role="tab" id="subject-tab-{{ sv.id }}" aria-controls="subject-panel-{{ sv.id }}"
+            aria-selected="{{ 'true' if is_active else 'false' }}"
+            tabindex="{{ '0' if is_active else '-1' }}"
+            data-subject-tab="{{ sv.id }}"
+            {% if sv.poster_thumb %}style="--card-image: url('{{ url_for('static', filename=sv.poster_thumb) }}')"{% endif %}>
+      <span class="subject-card-bg" aria-hidden="true"></span>
+      <span class="subject-card-top">
+        <span class="subject-number">{{ '%02d' | format(loop.index) }}</span>
+        <span class="poster-label">{{ 'ملصق مرئي' if sv.poster_thumb else 'ملخص نصي' }}</span>
+      </span>
+      <span class="subject-card-body">
+        <strong>{{ sv.title }}</strong>
+        <small>{{ sv.all_units | length }} وحدات · {{ sv.videos | length }} فيديو{% if sv.quiz %} · {{ sv.quiz.questions | length }} سؤال{% endif %}</small>
+      </span>
+      <span class="subject-card-foot"><span>افتح المسار</span><span class="arrow" aria-hidden="true">←</span></span>
+    </button>
+    {% endfor %}
+  </div>
+
+  {% for sv in subject_views %}
+  {% set is_active = sv.id == active_subject_id %}
+  <section class="subject-panel" id="subject-panel-{{ sv.id }}" role="tabpanel"
+           aria-labelledby="subject-tab-{{ sv.id }}" tabindex="0"{% if not is_active %} hidden{% endif %}>
+    <div class="panel-head">
+      <div class="panel-heading">
+        <p class="eyebrow">مسار المادة {{ '%02d' | format(loop.index) }}</p>
+        <h3>{{ sv.title }}</h3>
+        {% if sv.resource %}<p class="panel-summary">{{ sv.resource.summary }}</p>{% endif %}
+      </div>
+      <div class="panel-links">
+        <a class="btn btn-small" href="{{ sv.book.url }}" target="_blank" rel="noopener noreferrer">الكتاب الرسمي ↗</a>
+        {% if sv.flow %}<a class="btn btn-small" href="{{ sv.flow.notebook_url }}" target="_blank" rel="noopener noreferrer">دفتر NotebookLM ↗</a>{% endif %}
+        {% if sv.syllabus_url %}<a class="text-link" href="{{ sv.syllabus_url }}" target="_blank" rel="noopener noreferrer">فهرس المنهج ↗</a>{% endif %}
+      </div>
+    </div>
+
+    <div class="panel-grid">
+      <div class="panel-main">
+        <section class="study-flow" aria-labelledby="flow-title-{{ sv.id }}">
+          <div class="mini-head">
+            <h4 id="flow-title-{{ sv.id }}">من الشرح إلى المراجعة</h4>
+            <span class="muted">أربع خطوات متتالية</span>
+          </div>
+          <div class="flow-steps">
+            <article class="flow-step">
+              <span class="step-index">١</span>
+              <div class="flow-content">
+                <h5>شاهد الشرح</h5>
+                {% if sv.flow_videos.explain %}
+                <p>{{ sv.flow_videos.explain.title }} · {{ duration_text(sv.flow_videos.explain.duration_seconds) }}</p>
+                <div class="step-actions">
+                  <button class="btn btn-small btn-primary" type="button" data-video-open
+                          data-embed="{{ sv.flow_videos.explain.embed_url }}"
+                          data-watch="{{ sv.flow_videos.explain.watch_url }}"
+                          data-title="{{ sv.flow_videos.explain.title }}">شاهد الآن</button>
+                  {% if sv.flow %}<a class="btn btn-small" href="{{ sv.flow.notebook_url }}" target="_blank" rel="noopener noreferrer">مصادر الدفتر ↗</a>{% endif %}
+                </div>
+                {% else %}
+                <p>ابدأ بملخص المادة أدناه، ثم افتح دفتر NotebookLM لقراءة المصادر.</p>
+                {% endif %}
+              </div>
+            </article>
+
+            <article class="flow-step">
+              <span class="step-index">٢</span>
+              <div class="flow-content">
+                <h5>حلّ التدريبات</h5>
+                {% if sv.flow_videos.train %}
+                <p>{{ sv.flow_videos.train.title }} · {{ duration_text(sv.flow_videos.train.duration_seconds) }}</p>
+                <div class="step-actions">
+                  <button class="btn btn-small btn-primary" type="button" data-video-open
+                          data-embed="{{ sv.flow_videos.train.embed_url }}"
+                          data-watch="{{ sv.flow_videos.train.watch_url }}"
+                          data-title="{{ sv.flow_videos.train.title }}">شاهد التدريبات</button>
+                  {% if sv.quiz %}<a class="btn btn-small" href="{{ url_for('home', quiz=sv.quiz.id) }}#quiz">تدريب محلي ←</a>{% endif %}
+                </div>
+                {% else %}
+                <p>{% if sv.flow %}{{ sv.flow.train_note or 'لا توجد محاضرة تدريبات منفصلة؛ حلّ الأسئلة المحلية ثم انتقل لاختبار NotebookLM.' }}{% else %}حلّ الأسئلة المحلية ثم انتقل لاختبار NotebookLM.{% endif %}</p>
+                {% if sv.quiz %}<div class="step-actions"><a class="btn btn-small btn-primary" href="{{ url_for('home', quiz=sv.quiz.id) }}#quiz">ابدأ التدريب ←</a></div>{% endif %}
+                {% endif %}
+              </div>
+            </article>
+
+            <article class="flow-step">
+              <span class="step-index">٣</span>
+              <div class="flow-content">
+                <h5>اختبر نفسك على NotebookLM</h5>
+                <p>{% if sv.flow %}{{ sv.flow.quiz_title }} · {{ sv.flow.source_count }} مصادر · أُنشئ في {{ sv.flow.generated_at }}{% else %}افتح دفتر المادة واستخدم أداة الاختبار فيه.{% endif %} التصحيح والتفسير داخل NotebookLM.</p>
+                <div class="step-actions">
+                  {% if sv.flow %}<a class="btn btn-small btn-primary" href="{{ sv.flow.quiz_url }}" target="_blank" rel="noopener noreferrer">اختبار NotebookLM ↗</a>{% endif %}
+                  {% if sv.quiz %}<a class="btn btn-small" href="{{ url_for('home', quiz=sv.quiz.id) }}#quiz">اختبار محلي مصحّح فوراً ←</a>{% endif %}
+                </div>
+              </div>
+            </article>
+
+            <article class="flow-step">
+              <span class="step-index">٤</span>
+              <div class="flow-content">
+                <h5>راجع الخريطة أو الملصق</h5>
+                <p>ارجع إلى هذه الخطوة وقت ما تحتاج مراجعة سريعة قبل الامتحان.</p>
+                <div class="step-actions">
+                  {% if sv.flow %}<a class="btn btn-small" href="{{ sv.flow.mindmap_url }}" target="_blank" rel="noopener noreferrer">الخريطة الذهنية ↗</a>{% endif %}
+                  <a class="btn btn-small" href="#resources-{{ sv.id }}">الملصق والبطاقات ←</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel-videos" aria-labelledby="panel-videos-title-{{ sv.id }}">
+          <div class="mini-head">
+            <h4 id="panel-videos-title-{{ sv.id }}">فيديوهات {{ sv.title }}</h4>
+            <a class="text-link" href="#videos" data-filter-subject-link="{{ sv.id }}">كل الفيديو ←</a>
+          </div>
+          {% if sv.videos %}
+          <div class="video-grid video-grid-compact">
+            {% for video in sv.videos %}{{ video_card(video, compact=true) }}{% endfor %}
+          </div>
+          {% else %}
+          <p class="empty">لا توجد فيديوهات مرتبطة بهذه المادة بعد.</p>
+          {% endif %}
+        </section>
+      </div>
+
+      <aside class="panel-side" aria-label="ملصق ومصادر {{ sv.title }}">
+        {% if sv.poster_image %}
+        <figure class="poster-figure">
+          <img src="{{ url_for('static', filename=sv.poster_image) }}" alt="ملصق مراجعة {{ sv.title }} من NotebookLM Studio" loading="lazy">
+          <figcaption>مخطّط بياني من NotebookLM Studio — صورة محلية</figcaption>
+        </figure>
+        {% else %}
+        <div class="poster-placeholder">
+          <span aria-hidden="true">∑</span>
+          <p>ملصق الرياضيات النصي جاهز في الملصق والبطاقات أدناه.</p>
+        </div>
+        {% endif %}
+
+        <div class="side-card">
+          <h4>مصادر المادة</h4>
+          <ul class="link-list">
+            <li><a href="{{ sv.book.url }}" target="_blank" rel="noopener noreferrer">{{ sv.book.title }} ↗</a></li>
+            {% for extra in sv.get('support_books', []) %}
+            <li><a href="{{ extra.url }}" target="_blank" rel="noopener noreferrer">{{ extra.title }} ↗</a></li>
+            {% endfor %}
+            {% if sv.flow %}<li><a href="{{ sv.flow.notebook_url }}" target="_blank" rel="noopener noreferrer">دفتر NotebookLM ↗</a></li>{% endif %}
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div class="resource-row" id="resources-{{ sv.id }}">
+      {% if sv.resource %}
+      <details class="resource-card">
+        <summary>ملصق المراجعة السريع <span>{{ sv.resource.poster | length }} نقاط</span></summary>
+        <div class="resource-body">
+          <ul class="poster-list">
+            {% for line in sv.resource.poster %}<li>{{ line }}</li>{% endfor %}
+          </ul>
+          <small class="source-ref">📖 كل سطر مرتبط بمحتوى كتاب الطالب الرسمي</small>
+        </div>
+      </details>
+      <details class="resource-card">
+        <summary>بطاقات المراجعة <span>{{ sv.resource.flashcards | length }} بطاقة</span></summary>
+        <div class="resource-body">
+          <p class="muted">اضغط على السؤال لعرض الإجابة.</p>
+          {{ flashcards(sv.resource.flashcards) }}
+        </div>
+      </details>
+      <details class="resource-card">
+        <summary>الخريطة الذهنية <span>شجرة المحتوى</span></summary>
+        <div class="resource-body">
+          {{ mindmap(sv.resource.mindmap) }}
+          {% if sv.id == 'arabic' %}
+          <figure class="export-figure">
+            <img src="{{ url_for('static', filename='assets/arabic_notebooklm_mindmap.png') }}" alt="خريطة ذهنية مولّدة في NotebookLM لمقرر اللغة العربية" loading="lazy">
+          </figure>
+          {% endif %}
+        </div>
+      </details>
+      {% endif %}
+    </div>
+
+    <details class="units-disclosure" id="panel-units-{{ sv.id }}">
+      <summary><span>وحدات المقرر</span><span>{{ sv.all_units | length }} وحدة</span></summary>
+      <div class="units-grid">
+        {% for unit in sv.all_units %}
+        <article class="unit-card" id="unit-{{ unit.id }}">
+          <div class="unit-head">
+            <h4>{{ unit.title }}</h4>
+            {% if unit.get('grammar') %}<span class="badge badge-stage">قاعدة</span>{% endif %}
+          </div>
+          {% if unit.get('grammar') %}<p class="unit-grammar">{{ unit.grammar }}{% if unit.get('grammar_page') %} — ص{{ unit.grammar_page }}{% endif %}</p>{% endif %}
+          {% if unit.get('lessons') %}
+          <ol class="lesson-list">
+            {% for lesson in unit.lessons %}<li><span>{{ lesson.title }}</span>{% if lesson.page %}<small>ص{{ lesson.page }}</small>{% endif %}</li>{% endfor %}
+          </ol>
+          {% endif %}
+          {% if unit.get('topics') %}<p class="unit-topics">{{ unit.topics | join(' · ') }}</p>{% endif %}
+          {% if unit.get('needs_curriculum_check') %}<p class="note">{{ unit.note }}</p>{% endif %}
+        </article>
+        {% endfor %}
+      </div>
+    </details>
+  </section>
+  {% endfor %}
+</section>
+
+<section class="section" id="curriculum" aria-labelledby="curriculum-title">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">الخريطة الرسمية</p>
+      <h2 id="curriculum-title">المنهج الكامل، وحدة وحدة</h2>
+      <p>{{ curriculum.track_note }}</p>
+      <p class="muted">المصدر: كتب الطالب الرسمية للعام {{ curriculum.academic_year }}، والمؤرخة في {{ curriculum.verified_at }}.</p>
+    </div>
+    <span class="section-hint">{{ stats.units }} وحدة · {{ stats.lessons }} درس</span>
+  </div>
+
+  <div class="curriculum-list">
+    {% for sv in subject_views %}
+    <details class="curriculum-block">
+      <summary>
+        <span class="curriculum-index">{{ '%02d' | format(loop.index) }}</span>
+        <span class="curriculum-title">{{ sv.title }}<small>{{ sv.book.pages }} صفحة · {{ sv.all_units | length }} وحدة</small></span>
+        <span class="curriculum-toggle">عرض الوحدات</span>
+      </summary>
+      <div class="curriculum-body">
+        <div class="book-links">
+          <a class="text-link" href="{{ sv.book.url }}" target="_blank" rel="noopener noreferrer">📕 {{ sv.book.title }} ↗</a>
+          {% if sv.syllabus_url %}<a class="text-link" href="{{ sv.syllabus_url }}" target="_blank" rel="noopener noreferrer">فهرس المنهج ↗</a>{% endif %}
+          {% for extra in sv.get('support_books', []) %}
+          <a class="text-link" href="{{ extra.url }}" target="_blank" rel="noopener noreferrer">📗 {{ extra.title }} ↗</a>
+          {% endfor %}
+        </div>
+        <div class="units-grid">
+          {% for unit in sv.all_units %}
+          <article class="unit-card">
+            <div class="unit-head"><h4>{{ unit.title }}</h4></div>
+            {% if unit.get('grammar') %}<p class="unit-grammar">{{ unit.grammar }}{% if unit.get('grammar_page') %} — ص{{ unit.grammar_page }}{% endif %}</p>{% endif %}
+            {% if unit.get('lessons') %}
+            <ol class="lesson-list">
+              {% for lesson in unit.lessons %}<li><span>{{ lesson.title }}</span>{% if lesson.page %}<small>ص{{ lesson.page }}</small>{% endif %}</li>{% endfor %}
+            </ol>
+            {% endif %}
+            {% if unit.get('topics') %}<p class="unit-topics">{{ unit.topics | join(' · ') }}</p>{% endif %}
+            {% if unit.get('needs_curriculum_check') %}<p class="note">{{ unit.note }}</p>{% endif %}
+          </article>
+          {% endfor %}
+        </div>
+        <a class="text-link" href="#subjects" data-open-subject="{{ sv.id }}">افتح مسار {{ sv.title }} ←</a>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+
+  <div class="source-strip">
+    <h3>مصادر الخريطة</h3>
+    <ul class="link-list">
+      {% for source in curriculum.sources %}
+      <li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title }} ↗</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="stages" aria-labelledby="stages-title">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">خطة المراجعة</p>
+      <h2 id="stages-title">من أكتوبر إلى منتصف العام</h2>
+      <p>الفيديوهات في ملاحظات الدراسة طويلة؛ لذلك صُنّفت حسب المرحلة حتى تختار المادة المطلوبة بدل مشاهدة محاضرة كاملة عن درس واحد.</p>
+    </div>
+  </div>
+
+  <div class="timeline">
+    {% for stage in stage_views %}
+    <article class="stage-card">
+      <span class="stage-marker">{{ '%02d' | format(loop.index) }}</span>
+      <div class="stage-content">
+        <h3>{{ stage.title }}</h3>
+        <p>{{ stage.description }}</p>
+        <div class="badges">
+          <span class="badge">{{ stage.video_count }} فيديو</span>
+          <span class="badge">{{ stage.minutes }} دقيقة</span>
+          {% for sid in stage.subject_ids %}<span class="badge badge-stage">{{ subject_names[sid] }}</span>{% endfor %}
+        </div>
+        <button class="btn btn-small" type="button" data-stage-link="{{ stage.id }}">استعرض فيديوهات المرحلة ←</button>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="note-card">
+    <h3>لماذا هذا التقسيم؟</h3>
+    <ul>
+      <li><strong>أكتوبر — التأسيس:</strong> شروح الوحدات أولاً، قبل أي مراجعة.</li>
+      <li><strong>نوفمبر — المراجعة الشهرية:</strong> ثلاث مراجعات مركّزة (العربية، العلوم، الإنجليزية).</li>
+      <li><strong>الاستعداد لمنتصف العام:</strong> مراجعات شاملة وحل نماذج لكل المواد.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="videos" aria-labelledby="videos-title"
+         data-initial-subject="{{ request.args.get('subject', '') }}"
+         data-initial-stage="{{ selected_stage }}"
+         data-initial-type="{{ selected_type }}"
+         data-initial-query="{{ request.args.get('q', '') }}">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">مكتبة موثّقة</p>
+      <h2 id="videos-title">فيديوهات المراجعة</h2>
+      <p>الفيديوهات الأصلية من ملاحظات الدراسة المحلية، ومعها فيديوهات أحدث لمقرر ٢٠٢٦/٢٠٢٧ تحقّق كل منها عبر YouTube oEmbed. اختر فيديو لتشغيله داخل الصفحة.</p>
+    </div>
+    <span class="section-hint">{{ videos | length }} فيديو · {{ total_minutes }} دقيقة</span>
+  </div>
+
+  <div class="video-toolbar">
+    <div class="field">
+      <label for="video-search">بحث</label>
+      <input id="video-search" type="search" placeholder="ابحث في عنوان الفيديو..." autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="video-subject">المادة</label>
+      <select id="video-subject">
+        <option value="">كل المواد</option>
+        {% for sid, name in subject_names.items() %}<option value="{{ sid }}">{{ name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="video-stage">المرحلة</label>
+      <select id="video-stage">
+        <option value="">كل المراحل</option>
+        {% for stage in stages %}<option value="{{ stage.id }}"{% if selected_stage == stage.id %} selected{% endif %}>{{ stage.title }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="video-type">النوع</label>
+      <select id="video-type">
+        <option value="">كل الأنواع</option>
+        {% for key, name in content_type_names.items() %}<option value="{{ key }}"{% if selected_type == key %} selected{% endif %}>{{ name }}</option>{% endfor %}
+      </select>
+    </div>
+    <button class="btn btn-small" type="button" id="video-reset">إعادة الضبط</button>
+    <span class="result-count" id="video-count" aria-live="polite">{{ videos | length }} فيديو</span>
+  </div>
+
+  <div class="video-grid" id="video-grid">
+    {% for video in videos %}{{ video_card(video) }}{% endfor %}
+  </div>
+  <p class="empty" id="video-empty" hidden>لا توجد نتائج مطابقة. جرّب تعديل البحث أو إعادة الضبط.</p>
+  <div class="center-actions"><button class="btn" type="button" id="video-more">عرض المزيد</button></div>
+</section>
+
+<section class="section section-quiz" id="quiz" aria-labelledby="quiz-title">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">تصحيح فوري</p>
+      <h2 id="quiz-title">اختبر نفسك الآن</h2>
+      <p>ستة اختبارات محلية، عشرة أسئلة لكل مادة، مع تفسير ومرجع من كتاب الطالب الرسمي. لا تُحفظ النتائج ولا توجد حسابات.</p>
+    </div>
+    <span class="section-hint">بدون تسجيل</span>
+  </div>
+
+  <nav class="quiz-picker" aria-label="اختبارات المواد">
+    {% for item in quizzes %}
+    <a class="quiz-chip{% if item.id == active_quiz_id %} is-active{% endif %}" href="{{ url_for('home', quiz=item.id) }}#quiz"{% if item.id == active_quiz_id %} aria-current="true"{% endif %}>
+      <span>{{ subject_names[item.subject_id] }}</span>
+      <small>{{ item.questions | length }} أسئلة</small>
+    </a>
+    {% endfor %}
+  </nav>
+
+  <div class="quiz-head">
+    <div>
+      <p class="eyebrow">{{ subject_names[active_quiz.subject_id] }}</p>
+      <h3>{{ active_quiz.title }}</h3>
+      <p class="muted">{{ active_quiz.spec_source }} · {{ active_quiz.questions | length }} سؤالاً</p>
+    </div>
+    {% if active_quiz.subject_id in subject_views_by_id and subject_views_by_id[active_quiz.subject_id].flow %}
+    <a class="btn btn-small" href="{{ subject_views_by_id[active_quiz.subject_id].flow.quiz_url }}" target="_blank" rel="noopener noreferrer">اختبار NotebookLM ↗</a>
+    {% endif %}
+  </div>
+
+  {% if result %}
+  <div class="result-layout" aria-live="polite">
+    <div class="score-ring" style="--score: {{ result.percent }}%" role="img" aria-label="النتيجة {{ result.percent }} بالمئة">
+      <strong>{{ result.percent }}<small>٪</small></strong>
+      <span>{{ result.score }} / {{ result.total }}</span>
+    </div>
+    <div class="result-copy">
+      <p class="eyebrow">نتيجتك</p>
+      <h3>{% if result.percent >= 80 %}أحسنت! راجع الإجابات الخاطئة فقط.{% elif result.percent >= 50 %}جيد؛ أعد قراءة الملصق والبطاقات ثم حاول مرة أخرى.{% else %}ابدأ بالملخص والخريطة الذهنية للمادة قبل إعادة الاختبار.{% endif %}</h3>
+      <p class="muted">إجابات صحيحة: {{ result.score }} · إجابات تحتاج مراجعة: {{ result.total - result.score }}</p>
+      {% if weak_units %}
+      <p class="weak-units">أكثر الأجزاء التي تحتاج مراجعة:
+        {% for unit in weak_units %}<a class="badge badge-link" href="#panel-units-{{ result.subject_id }}">{{ unit.title }}</a>{% endfor %}
+      </p>
+      {% endif %}
+      <div class="step-actions">
+        <a class="btn btn-primary" href="{{ url_for('home', quiz=active_quiz.id) }}#quiz">إعادة الاختبار</a>
+        <a class="btn" href="#subject-panel-{{ result.subject_id }}">راجع مسار المادة ←</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="corrections">
+    <div class="mini-head"><h3>التصحيح التفصيلي</h3><span class="muted">{{ result.total }} سؤالاً</span></div>
+    {% for item in result.details %}
+    <article class="correction {% if item.is_correct %}is-correct{% else %}is-wrong{% endif %}">
+      <div class="correction-head">
+        <span class="status-icon" aria-hidden="true">{{ '✓' if item.is_correct else '×' }}</span>
+        <h4>{{ loop.index }}. {{ item.text }}</h4>
+        <span class="badge {% if item.is_correct %}badge-good{% else %}badge-bad{% endif %}">{{ 'صحيح' if item.is_correct else 'يحتاج مراجعة' }}</span>
+      </div>
+      <div class="answer-grid">
+        <div class="answer-box">
+          <span>إجابتك</span>
+          {% if item.chosen is none %}<strong class="muted">لم تختر إجابة</strong>{% else %}<strong>{{ item.options[item.chosen] }}</strong>{% endif %}
+        </div>
+        <div class="answer-box is-correct-answer">
+          <span>الإجابة الصحيحة</span>
+          <strong>{{ item.options[item.correct] }}</strong>
+        </div>
+      </div>
+      {% if item.explanation %}<p class="explanation"><strong>التفسير:</strong> {{ item.explanation }}</p>{% endif %}
+      {% if item.source_ref %}<small class="source-ref">📖 المرجع: {{ item.source_ref }}</small>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="quiz-status"><span id="quiz-answered">0</span> من {{ active_quiz.questions | length }} سؤالاً — يمكنك التسليم بإجابات جزئية.</div>
+  <form class="quiz-form" method="post" action="{{ url_for('quiz_page', quiz_id=active_quiz.id) }}#quiz" data-quiz-form data-total="{{ active_quiz.questions | length }}">
+    {% set letters = ['أ', 'ب', 'ج', 'د'] %}
+    {% for question in active_quiz.questions %}
+    <fieldset class="question-card">
+      <legend><span class="q-number">{{ '%02d' | format(loop.index) }}</span>{{ question.text }}</legend>
+      <div class="options-grid">
+        {% for option in question.options %}
+        <label class="option">
+          <input type="radio" name="{{ question.id }}" value="{{ loop.index0 }}">
+          <span class="option-letter" aria-hidden="true">{{ letters[loop.index0] }}</span>
+          <span class="option-text">{{ option }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    {% endfor %}
+    <div class="quiz-submit">
+      <button class="btn btn-primary btn-large" type="submit">صحّح إجاباتي الآن</button>
+      <p class="muted">التصحيح يظهر في الصفحة فقط، ولا يُخزَّن أي شيء في المتصفح.</p>
+    </div>
+  </form>
+  {% endif %}
+</section>
+
+<section class="section" id="sources" aria-labelledby="sources-title">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">الشفافية والتوثيق</p>
+      <h2 id="sources-title">من أين جاء المحتوى؟</h2>
+      <p>المنهج مبني على كتب الطالب الرسمية للعام {{ curriculum.academic_year }} (الترم الأول). الفيديوهات الأصلية مأخوذة من ملفات <code>الدراسة/</code> دون تعديلها، وأُضيفت {{ new_video_count }} فيديوهات أحدث لمقرر ٢٠٢٦/٢٠٢٧ بعد التحقق من كل رابط. مواد المراجعة المحلية مكتوبة من الكتب نفسها.</p>
+    </div>
+  </div>
+
+  <div class="source-grid">
+    <article class="source-card">
+      <h3>الكتب الرسمية</h3>
+      <ul class="source-list">
+        {% for subject in subjects %}
+        <li><strong>{{ subject.title }}</strong> — <a class="text-link" href="{{ subject.book.url }}" target="_blank" rel="noopener noreferrer">{{ subject.book.title }} ↗</a></li>
+        {% for extra in subject.get('support_books', []) %}
+        <li class="nested"><a class="text-link" href="{{ extra.url }}" target="_blank" rel="noopener noreferrer">{{ extra.title }} ↗</a></li>
+        {% endfor %}
+        {% endfor %}
+      </ul>
+    </article>
+
+    <article class="source-card">
+      <h3>روابط NotebookLM الفعلية</h3>
+      <p class="muted">لكل مادة: الدفتر، الاختبار المولّد من مصادره، والخريطة الذهنية. الحساب <strong>{{ notebooklm.owner_account }}</strong> ودفاتره الستة متاحة للوصول لكل من لديه الرابط.</p>
+      <ul class="notebook-list">
+        {% for sid, flow in notebooklm.subjects.items() %}
+        <li>
+          <strong>{{ subject_names[sid] }}</strong>
+          <small>{{ flow.source_count }} مصادر · {{ flow.generated_at }}</small>
+          <div class="artifact-links">
+            <a href="{{ flow.notebook_url }}" target="_blank" rel="noopener noreferrer">الدفتر ↗</a>
+            <a href="{{ flow.quiz_url }}" target="_blank" rel="noopener noreferrer">الاختبار ↗</a>
+            <a href="{{ flow.mindmap_url }}" target="_blank" rel="noopener noreferrer">الخريطة ↗</a>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </article>
+  </div>
+
+  <div class="source-card">
+    <h3>ملصقات NotebookLM Studio — صور محلية</h3>
+    <p class="muted">مخطّطات بيانية مُنزَّلة من NotebookLM Studio ومحفوظة داخل المشروع؛ تُعرض كصور مباشرة لا كروابط خارجية. الرياضيات بدون صورة ملصق عن قصد.</p>
+    <div class="poster-gallery">
+      {% for sid, poster in posters_by_subject.items() if poster %}
+      <figure class="poster-figure">
+        <img src="{{ url_for('static', filename=poster_thumbs[sid]) }}" alt="ملصق مراجعة {{ subject_names[sid] }} من NotebookLM Studio" loading="lazy">
+        <figcaption><a class="text-link" href="#subjects" data-open-subject="{{ sid }}">{{ subject_names[sid] }}</a></figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="source-grid">
+    <article class="source-card">
+      <h3>فهرس المحتوى المحلي</h3>
+      <div class="table-scroll">
+        <table class="data-table">
+          <tbody>
+            <tr><th>ملفات المصدر</th><td>{{ index.source_files | join('، ') }}</td></tr>
+            <tr><th>روابط يوتيوب</th><td>{{ index.stats.youtube_refs }}</td></tr>
+            <tr><th>فيديوهات فريدة</th><td>{{ index.stats.unique_ids }}</td></tr>
+            <tr><th>فيديوهات مضافة حديثاً</th><td>{{ extra.videos | length }} · تحقّق {{ extra.verified_at }}</td></tr>
+            <tr><th>تكرارات</th><td>{{ index.stats.duplicates }}</td></tr>
+            <tr><th>دفاتر خارجية</th><td>{{ index.external_notebooks | length }}</td></tr>
+            <tr><th>تاريخ التوثيق</th><td>{{ index.generated_at }}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">التحقق من الفيديوهات تم عبر YouTube oEmbed في ٢٠٢٦-١١-٢٧. ملفات <code>الدراسة/</code> تُقرأ فقط ولم تُعدَّل.</p>
+    </article>
+
+    <article class="source-card">
+      <h3>مراجع إضافية وخصوصية</h3>
+      <ul class="source-list">
+        {% for source in curriculum.sources %}
+        <li><a class="text-link" href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title }} ↗</a></li>
+        {% endfor %}
+      </ul>
+      <p class="note">مواصفات الامتحان المتاحة على الموقع الإلكتروني تعود لسنوات سابقة؛ لذلك لم تُستخدم أساساً للأسئلة، واستُخدم الكتاب الرسمي الحالي بدلاً منها.</p>
+      <p>لا يوجد تسجيل دخول، ولا قاعدة بيانات، ولا تخزين محلي في متصفحك داخل هذه المنصة. نتائج الاختبار تظهر في الصفحة وتختفي عند مغادرتها. الواجهة بلون واحد فقط دون زر تبديل مظهر.</p>
+    </article>
+  </div>
+</section>
+{% endblock %}

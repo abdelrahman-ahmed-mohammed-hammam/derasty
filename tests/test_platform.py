@@ -1,4 +1,4 @@
-"""Offline tests: content integrity, pure correction logic, and all 8 pages."""
+"""Offline tests: content integrity, pure correction logic, and the single-page UI."""
 from __future__ import annotations
 
 import json
@@ -201,24 +201,54 @@ class WebTests(unittest.TestCase):
         flask_app.app.config["TESTING"] = True
         cls.client = flask_app.app.test_client()
 
-    def test_eight_pages_render(self):
-        paths = [
-            "/", "/curriculum", "/subject/arabic", "/stages",
-            "/stage/november", "/videos", "/quiz/arabic_01", "/sources",
-        ]
-        for path in paths:
-            with self.subTest(path=path):
-                response = self.client.get(path)
-                self.assertEqual(response.status_code, 200, path)
-                self.assertIn("rtl".encode(), response.data)
-
-    def test_all_subject_and_stage_pages(self):
+    def test_single_page_renders_every_section(self):
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        text = response.get_data(as_text=True)
+        self.assertIn('dir="rtl"', text)
+        for section in ("home", "subjects", "curriculum", "stages", "videos", "quiz", "sources"):
+            self.assertIn(f'id="{section}"', text, section)
+        self.assertIn("عبدالرحمن أحمد محمد همام", text)
+        self.assertEqual(text.count('role="tab"'), len(store.SUBJECTS))
         for sid in store.SUBJECTS:
-            self.assertEqual(self.client.get(f"/subject/{sid}").status_code, 200)
-        for stage in store.stages():
-            self.assertEqual(self.client.get(f"/stage/{stage['id']}").status_code, 200)
+            self.assertIn(f'id="subject-tab-{sid}"', text)
+            self.assertIn(f'id="subject-panel-{sid}"', text)
+        self.assertEqual(text.count("data-video-card"), len(store.videos()) * 2)
+        self.assertEqual(text.count('class="video-dialog"'), 1)
 
-    def test_quiz_post_correction(self):
+    def test_legacy_routes_redirect_to_single_page_anchors(self):
+        cases = {
+            "/curriculum": ("/#curriculum", 301),
+            "/subject/arabic": ("/?subject=arabic#subjects", 302),
+            "/stages": ("/#stages", 301),
+            "/stage/november": ("/?stage=november#videos", 302),
+            "/videos": ("/#videos", 301),
+            "/sources": ("/#sources", 301),
+            "/quiz/arabic_01": ("/?quiz=arabic_01#quiz", 302),
+        }
+        for path, (location, status) in cases.items():
+            with self.subTest(path=path):
+                response = self.client.get(path, follow_redirects=False)
+                self.assertEqual(response.status_code, status)
+                self.assertEqual(response.headers["Location"], location)
+
+        for sid in store.SUBJECTS:
+            self.assertEqual(
+                self.client.get(f"/subject/{sid}", follow_redirects=False).headers["Location"],
+                f"/?subject={sid}#subjects",
+            )
+        for stage in store.stages():
+            self.assertEqual(
+                self.client.get(f"/stage/{stage['id']}", follow_redirects=False).headers["Location"],
+                f"/?stage={stage['id']}#videos",
+            )
+
+    def test_unknown_legacy_routes_return_404(self):
+        self.assertEqual(self.client.get("/subject/unknown").status_code, 404)
+        self.assertEqual(self.client.get("/stage/unknown").status_code, 404)
+        self.assertEqual(self.client.get("/quiz/nope").status_code, 404)
+
+    def test_quiz_post_correction_inside_single_page(self):
         item = store.quizzes()[0]
         form = {q["id"]: q["answer_index"] for q in item["questions"]}
         response = self.client.post("/quiz/arabic_01", data=form)
@@ -233,32 +263,52 @@ class WebTests(unittest.TestCase):
         form = {q["id"]: "99" for q in item["questions"]}
         response = self.client.post("/quiz/arabic_01", data=form)
         self.assertEqual(response.status_code, 200)
-        self.assertIn("لم تُختر إجابة صحيحة".encode(), response.data)
-        self.assertIn("الصحيح:".encode(), response.data)
-
-    def test_subject_pages_show_real_notebooklm_links(self):
-        for sid, flow in store.notebooklm()["subjects"].items():
-            response = self.client.get(f"/subject/{sid}")
-            self.assertEqual(response.status_code, 200)
-            for key in ("notebook_url", "quiz_url", "mindmap_url"):
-                self.assertIn(flow[key].encode(), response.data, (sid, key))
-
-    def test_home_shows_subjects_with_videos_and_own_sources(self):
-        response = self.client.get("/")
-        self.assertEqual(response.status_code, 200)
         text = response.get_data(as_text=True)
-        self.assertIn("عبدالرحمن أحمد محمد همام", text)
-        self.assertEqual(text.count('class="subject-block card"'), len(store.SUBJECTS))
+        self.assertIn("0 / 10", text)
+        self.assertIn("لم تختر إجابة", text)
+        self.assertIn("الإجابة الصحيحة", text)
+        self.assertIn("التفسير:", text)
+
+    def test_quiz_selection_and_subject_selection_from_query(self):
+        english_quiz = store.quiz_for("english")
+        quiz_response = self.client.get(f"/?quiz={english_quiz['id']}")
+        self.assertEqual(quiz_response.status_code, 200)
+        quiz_text = quiz_response.get_data(as_text=True)
+        self.assertIn(english_quiz["title"], quiz_text)
+        self.assertEqual(quiz_text.count('aria-current="true"'), 1)
+
+        subject_response = self.client.get("/?subject=math")
+        subject_text = subject_response.get_data(as_text=True)
+        self.assertIn('data-active-subject="math"', subject_text)
+        self.assertEqual(subject_text.count('aria-selected="true"'), 1)
+
+        fallback = self.client.get("/?quiz=missing&subject=missing")
+        self.assertEqual(fallback.status_code, 200)
+        self.assertIn('data-active-subject="arabic"', fallback.get_data(as_text=True))
+
+    def test_single_page_shows_all_subjects_videos_and_notebooklm_links(self):
+        text = self.client.get("/").get_data(as_text=True)
         for sid, flow in store.notebooklm()["subjects"].items():
             with self.subTest(subject=sid):
-                self.assertIn(flow["notebook_url"], text)
-                self.assertIn(flow["quiz_url"], text)
-                self.assertIn(flow["mindmap_url"], text)
-        for video in store.videos()[:5]:
-            self.assertIn(video["embed_url"], text)
+                self.assertIn(store.resource_for(sid)["summary"], text)
+                for key in ("notebook_url", "quiz_url", "mindmap_url"):
+                    self.assertIn(flow[key], text, (sid, key))
+        for video in store.videos():
+            self.assertIn(video["embed_url"], text, video["id"])
         self.assertIn("جديد ٢٠٢٧", text)
-        for video in store.new_videos():
-            self.assertIn(video["embed_url"], text)
+        self.assertIn("ziMA-lsWPH4", text)
+        self.assertIn("g3ciLqsggD8", text)
+
+    def test_video_library_has_filters_for_every_group(self):
+        text = self.client.get("/").get_data(as_text=True)
+        for sid, name in store.SUBJECTS.items():
+            self.assertIn(f'<option value="{sid}">{name}</option>', text)
+        for stage in store.stages():
+            self.assertIn(f'<option value="{stage["id"]}"', text)
+        for key, name in store.CONTENT_TYPES.items():
+            self.assertIn(f'<option value="{key}">{name}</option>', text)
+        self.assertIn('id="video-search"', text)
+        self.assertIn('id="video-more"', text)
 
     def test_seo_metadata(self):
         response = self.client.get("/")
@@ -270,69 +320,98 @@ class WebTests(unittest.TestCase):
             self.assertIn(tag, text, tag)
         self.assertIn("index, follow", text)
 
-    def test_robots_and_sitemap(self):
+    def test_robots_and_single_url_sitemap(self):
         robots = self.client.get("/robots.txt")
         self.assertEqual(robots.status_code, 200)
         self.assertIn(b"Sitemap:", robots.data)
         sitemap = self.client.get("/sitemap.xml")
         self.assertEqual(sitemap.status_code, 200)
         self.assertIn(b"<urlset", sitemap.data)
-        for path in ("/", "/subject/arabic", "/quiz/arabic_01", "/sources"):
-            self.assertIn(path.encode(), sitemap.data)
+        self.assertIn(b"<loc>http://localhost/</loc>", sitemap.data)
+        for old_path in (b"/subject/", b"/quiz/", b"/sources", b"/curriculum"):
+            self.assertNotIn(old_path, sitemap.data)
 
-    def test_sources_page_documents_public_notebooks_and_new_videos(self):
-        response = self.client.get("/sources")
-        text = response.get_data(as_text=True)
-        self.assertEqual(response.status_code, 200)
+    def test_sources_section_documents_public_notebooks_and_new_videos(self):
+        text = self.client.get("/").get_data(as_text=True)
         self.assertIn(store.notebooklm()["owner_account"], text)
         self.assertIn("متاحة للوصول لكل من لديه الرابط", text)
         self.assertIn(str(len(store.new_videos())), text)
         self.assertIn("فيديوهات مضافة حديثاً", text)
-
-    def test_video_filters(self):
-        response = self.client.get("/videos?subject=math&stage=midterm_review")
-        self.assertEqual(response.status_code, 200)
-        self.assertIn("ziMA-lsWPH4".encode(), response.data)
-        newer = self.client.get("/videos?subject=arabic&stage=november")
-        self.assertEqual(newer.status_code, 200)
-        self.assertIn("g3ciLqsggD8".encode(), newer.data)
+        self.assertIn("فهرس المحتوى المحلي", text)
 
     def test_404(self):
-        self.assertEqual(self.client.get("/subject/unknown").status_code, 404)
-        self.assertEqual(self.client.get("/quiz/nope").status_code, 404)
+        response = self.client.get("/nope")
+        self.assertEqual(response.status_code, 404)
+        self.assertIn("لم نجد هذه الصفحة".encode(), response.data)
 
     def test_server_error_template(self):
         html = (ROOT / "templates" / "500.html").read_text(encoding="utf-8")
         self.assertIn("حدث خطأ مؤقت", html)
-        self.assertIn("العودة إلى الرئيسية", html)
+        self.assertIn("العودة إلى الصفحة الرئيسية", html)
 
-    def test_optional_poster_image_renders(self):
-        self.assertNotIn(b"poster-figure", self.client.get("/subject/math").data)
-        response = self.client.get("/subject/arabic")
-        self.assertIn(b"assets/arabic_poster.png", response.data)
-        self.assertIn("مخطّط بياني من NotebookLM Studio".encode(), response.data)
+    def test_math_poster_placeholder_and_other_posters_are_embedded(self):
+        text = self.client.get("/").get_data(as_text=True)
+        self.assertNotIn("assets/math_poster", text)
+        self.assertIn("ملصق الرياضيات النصي", text)
+        for sid in store.SUBJECTS:
+            with self.subTest(subject=sid):
+                poster = store.poster_image_for(sid)
+                thumb = store.poster_thumb_for(sid)
+                if poster:
+                    self.assertIn(poster, text)
+                    self.assertIn(thumb, text)
+                else:
+                    self.assertNotIn(f"{sid}_poster", text)
 
-    def test_posters_are_embedded_directly_on_home_and_sources(self):
-        home = self.client.get("/").get_data(as_text=True)
-        sources = self.client.get("/sources").get_data(as_text=True)
-        self.assertIn('class="poster-figure subject-poster"', home)
-        self.assertIn('class="poster-gallery"', sources)
+    def test_poster_gallery_uses_local_thumbnails(self):
+        text = self.client.get("/").get_data(as_text=True)
+        self.assertIn('class="poster-gallery"', text)
         for sid in store.SUBJECTS:
             with self.subTest(subject=sid):
                 thumb = store.poster_thumb_for(sid)
                 if thumb:
-                    self.assertIn(thumb, sources)
+                    self.assertIn(thumb, text)
                 else:
-                    self.assertNotIn(f"{sid}_poster_thumb", sources)
+                    self.assertNotIn(f"{sid}_poster_thumb", text)
+        self.assertIn("مخطّط بياني من NotebookLM Studio", text)
 
-    def test_no_local_storage_or_accounts(self):
-        forbidden = ("localStorage", "sessionStorage", "login", "register")
+    def test_pwa_installability_and_versioned_assets(self):
+        manifest = self.client.get("/static/manifest.webmanifest")
+        self.assertEqual(manifest.status_code, 200)
+        manifest_text = manifest.get_data(as_text=True)
+        self.assertIn('"start_url": "/"', manifest_text)
+        self.assertIn('"display": "standalone"', manifest_text)
+        self.assertIn('"dir": "rtl"', manifest_text)
+        self.assertIn('"theme_color": "#02111f"', manifest_text)
+        for icon in ("icon-192.png", "icon-512.png", "icon-maskable-512.png"):
+            self.assertIn(icon, manifest_text)
+            self.assertTrue((ROOT / "static" / "icons" / icon).is_file())
+
+        worker = self.client.get("/sw.js")
+        self.assertEqual(worker.status_code, 200)
+        self.assertEqual(worker.headers["Service-Worker-Allowed"], "/")
+        self.assertEqual(worker.headers["Cache-Control"], "no-cache")
+        self.assertIn(b"derasty-v4", worker.data)
+
+        page = self.client.get("/").get_data(as_text=True)
+        for asset in ("css/styles.css", "js/app.js", "js/pwa.js", "manifest.webmanifest"):
+            self.assertIn(f"{asset}?v=4", page)
+        self.assertIn('data-sw-url="/sw.js"', page)
+
+    def test_no_local_storage_accounts_or_theme_toggle(self):
         for path in ROOT.glob("templates/*.html"):
             text = path.read_text(encoding="utf-8").lower()
-            for word in forbidden:
-                self.assertNotIn(word.lower(), text, (path.name, word))
-        self.assertNotIn("localStorage", (ROOT / "app.py").read_text(encoding="utf-8"))
-        self.assertNotIn("theme-toggle", (ROOT / "templates/base.html").read_text(encoding="utf-8"))
+            for word in ("localstorage", "sessionstorage", "login", "register"):
+                self.assertNotIn(word, text, (path.name, word))
+        for path in (ROOT / "static" / "js").glob("*.js"):
+            text = path.read_text(encoding="utf-8").lower()
+            self.assertNotIn("localstorage", text, path.name)
+            self.assertNotIn("sessionstorage", text, path.name)
+        app_source = (ROOT / "app.py").read_text(encoding="utf-8")
+        self.assertNotIn("localStorage", app_source)
+        base = (ROOT / "templates" / "base.html").read_text(encoding="utf-8")
+        self.assertNotIn("theme-toggle", base)
+        self.assertNotIn("sidebar", base.lower())
 
 
 if __name__ == "__main__":
