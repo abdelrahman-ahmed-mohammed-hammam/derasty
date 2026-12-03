@@ -55,6 +55,7 @@
       const height = document.documentElement.scrollHeight - window.innerHeight;
       if (progress) progress.style.width = (height > 0 ? Math.min(100, (top / height) * 100) : 0) + "%";
       if (backToTop) backToTop.classList.toggle("is-visible", top > 560);
+      if (header) header.classList.toggle("is-scrolled", top > 24);
       updateActiveNav(top);
     });
   }
@@ -346,6 +347,36 @@
     form.addEventListener("change", updateAnswered);
     updateAnswered();
   });
+
+  /* Reveal sections as they enter the viewport */
+  const revealTargets = Array.from(document.querySelectorAll(".reveal"));
+  if (revealTargets.length) {
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          revealObserver.unobserve(entry.target);
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+      revealTargets.forEach(function (target) { revealObserver.observe(target); });
+    } else {
+      revealTargets.forEach(function (target) { target.classList.add("is-in"); });
+    }
+  }
+
+  /* Keyboard shortcut: "/" jumps to the video search field */
+  if (videoSearch) {
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+      const tag = (event.target.tagName || "").toLowerCase();
+      if (event.target.isContentEditable || ["input", "textarea", "select"].indexOf(tag) !== -1) return;
+      event.preventDefault();
+      if (videosSection) videosSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      videoSearch.focus({ preventScroll: true });
+      videoSearch.select();
+    });
+  }
 
   onScroll();
 })();

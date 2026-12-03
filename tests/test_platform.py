@@ -336,8 +336,8 @@ class WebTests(unittest.TestCase):
         self.assertIn(store.notebooklm()["owner_account"], text)
         self.assertIn("متاحة للوصول لكل من لديه الرابط", text)
         self.assertIn(str(len(store.new_videos())), text)
-        self.assertIn("فيديوهات مضافة حديثاً", text)
-        self.assertIn("فهرس المحتوى المحلي", text)
+        self.assertIn("فيديوهات أحدث", text)
+        self.assertNotIn("فهرس المحتوى المحلي", text)
 
     def test_404(self):
         response = self.client.get("/nope")
@@ -391,11 +391,11 @@ class WebTests(unittest.TestCase):
         self.assertEqual(worker.status_code, 200)
         self.assertEqual(worker.headers["Service-Worker-Allowed"], "/")
         self.assertEqual(worker.headers["Cache-Control"], "no-cache")
-        self.assertIn(b"derasty-v4", worker.data)
+        self.assertIn(b"derasty-v5", worker.data)
 
         page = self.client.get("/").get_data(as_text=True)
         for asset in ("css/styles.css", "js/app.js", "js/pwa.js", "manifest.webmanifest"):
-            self.assertIn(f"{asset}?v=4", page)
+            self.assertIn(f"{asset}?v=5", page)
         self.assertIn('data-sw-url="/sw.js"', page)
 
     def test_no_local_storage_accounts_or_theme_toggle(self):
