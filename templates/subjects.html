@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}المواد الدراسية — دراستي{% endblock %}
+{% block description %}اختر مادتك من ست مواد للصف الأول الثانوي الترم الأول: العربية، الإنجليزية، الرياضيات، العلوم المتكاملة، الفلسفة والمنطق، والتاريخ.{% endblock %}
+{% block body_class %}page-subjects{% endblock %}
+
+{% block content %}
+<section class="section section-page reveal" id="subjects" aria-labelledby="subjects-title">
+  <div class="page-head">
+    <p class="eyebrow">المواد الدراسية</p>
+    <h1 id="subjects-title">ست مواد، ومسار مستقل لكل مادة</h1>
+    <p class="page-lead">لكل مادة صفحة كاملة تجمع الملخص، وخطة المراجعة، والفيديوهات، والملصق والبطاقات، ووحدات المنهج، والاختبار المحلي. اختر المادة لتبدأ من مكانها الصحيح.</p>
+    <div class="page-meta">
+      <span class="section-hint">{{ subjects | length }} مواد</span>
+      <span class="section-hint">{{ stats.units }} وحدة</span>
+      <span class="section-hint">{{ stats.lessons }} درس</span>
+    </div>
+  </div>
+
+  <div class="subject-tabs subject-directory">
+    {% for sv in subject_views %}
+    <a class="subject-card" href="{{ url_for('subject_page', subject_id=sv.id) }}"
+       {% if sv.poster_thumb %}style="--card-image: url('{{ url_for('static', filename=sv.poster_thumb) }}')"{% endif %}>
+      <span class="subject-card-bg" aria-hidden="true"></span>
+      <span class="subject-card-top">
+        <span class="subject-number">{{ '%02d' | format(loop.index) }}</span>
+        <span class="poster-label">{{ 'ملصق مرئي' if sv.poster_thumb else 'ملخص نصي' }}</span>
+      </span>
+      <span class="subject-card-body">
+        <strong>{{ sv.title }}</strong>
+        <small>{{ sv.all_units | length }} وحدات · {{ sv.videos | length }} فيديو{% if sv.quiz %} · {{ sv.quiz.questions | length }} سؤال{% endif %}</small>
+      </span>
+      <span class="subject-card-foot"><span>افتح المسار</span><span class="arrow" aria-hidden="true">←</span></span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -56,7 +56,6 @@
       if (progress) progress.style.width = (height > 0 ? Math.min(100, (top / height) * 100) : 0) + "%";
       if (backToTop) backToTop.classList.toggle("is-visible", top > 560);
       if (header) header.classList.toggle("is-scrolled", top > 24);
-      updateActiveNav(top);
     });
   }
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -66,100 +65,7 @@
     });
   }
 
-  /* Active section in the header navigation */
-  const sectionIds = ["subjects", "curriculum", "stages", "videos", "quiz", "sources"];
-  const navLinks = {};
-  if (nav) {
-    nav.querySelectorAll("a[href*='#']").forEach(function (link) {
-      const hash = link.getAttribute("href").split("#")[1];
-      if (hash) navLinks[hash] = link;
-    });
-  }
-  function updateActiveNav(top) {
-    if (!nav) return;
-    let current = "";
-    sectionIds.forEach(function (id) {
-      const section = document.getElementById(id);
-      if (section && section.getBoundingClientRect().top <= 150) current = id;
-    });
-    Object.keys(navLinks).forEach(function (id) {
-      navLinks[id].classList.toggle("is-active", id === current);
-    });
-  }
-
-  /* Subject tabs */
-  const tabs = Array.from(document.querySelectorAll("[data-subject-tab]"));
-  const panels = Array.from(document.querySelectorAll(".subject-panel"));
-  const subjectsSection = document.getElementById("subjects");
-
-  function activateSubject(id, options) {
-    const settings = options || {};
-    const target = document.getElementById("subject-panel-" + id);
-    if (!target) return false;
-    tabs.forEach(function (tab) {
-      const active = tab.dataset.subjectTab === id;
-      tab.classList.toggle("is-active", active);
-      tab.setAttribute("aria-selected", String(active));
-      tab.tabIndex = active ? 0 : -1;
-    });
-    panels.forEach(function (panel) {
-      panel.hidden = panel !== target;
-    });
-    if (subjectsSection) subjectsSection.dataset.activeSubject = id;
-    if (settings.scroll) {
-      window.setTimeout(function () {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 40);
-    }
-    if (settings.hash && history.replaceState) {
-      history.replaceState(null, "", window.location.pathname + window.location.search + "#subject-panel-" + id);
-    }
-    return true;
-  }
-
-  tabs.forEach(function (tab, index) {
-    tab.addEventListener("click", function () {
-      activateSubject(tab.dataset.subjectTab, { scroll: true, hash: true });
-    });
-    tab.addEventListener("keydown", function (event) {
-      let nextIndex = null;
-      if (event.key === "ArrowLeft") nextIndex = index + 1;
-      else if (event.key === "ArrowRight") nextIndex = index - 1;
-      else if (event.key === "Home") nextIndex = 0;
-      else if (event.key === "End") nextIndex = tabs.length - 1;
-      if (nextIndex === null) return;
-      event.preventDefault();
-      const next = tabs[(nextIndex + tabs.length) % tabs.length];
-      next.focus();
-      activateSubject(next.dataset.subjectTab, { hash: true });
-    });
-  });
-
-  document.querySelectorAll("[data-open-subject]").forEach(function (link) {
-    link.addEventListener("click", function (event) {
-      const id = link.dataset.openSubject;
-      if (!id || !document.getElementById("subject-panel-" + id)) return;
-      event.preventDefault();
-      activateSubject(id, { scroll: false, hash: true });
-      const section = document.getElementById("subjects");
-      if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  });
-
-  function activateFromHash() {
-    const hash = window.location.hash;
-    const subjectMatch = hash.match(/^#subject-panel-([a-z_]+)$/);
-    if (subjectMatch) {
-      activateSubject(subjectMatch[1], { scroll: false });
-      return;
-    }
-    const resourceMatch = hash.match(/^#(?:resources|panel-units)-([a-z_]+)$/);
-    if (resourceMatch) activateSubject(resourceMatch[1], { scroll: false });
-  }
-  window.addEventListener("hashchange", activateFromHash);
-  activateFromHash();
-
-  /* Video filters */
+  /* Video filters (the video library page only) */
   const videosSection = document.getElementById("videos");
   const videoGrid = document.getElementById("video-grid");
   const videoCards = videoGrid ? Array.from(videoGrid.querySelectorAll("[data-video-card]")) : [];
@@ -177,13 +83,12 @@
   function readInitialFilters() {
     if (!videosSection) return {};
     const params = new URLSearchParams(window.location.search);
-    const initial = {
+    return {
       subject: params.get("subject") || videosSection.dataset.initialSubject || "",
       stage: params.get("stage") || videosSection.dataset.initialStage || "",
       type: params.get("type") || videosSection.dataset.initialType || "",
       query: params.get("q") || videosSection.dataset.initialQuery || ""
     };
-    return initial;
   }
 
   function filterState() {
@@ -248,35 +153,23 @@
   }
   applyVideoFilters(true);
 
-  document.querySelectorAll("[data-stage-link]").forEach(function (button) {
-    button.addEventListener("click", function () {
-      if (videoStage) {
-        videoStage.value = button.dataset.stageLink;
-        applyVideoFilters(true);
-      }
-      if (videosSection) videosSection.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  });
+  /* Open the target disclosure when a cross-page deep link points at it */
+  function openTargetDetails(hash) {
+    if (!hash || hash.length < 2) return;
+    let target;
+    try {
+      target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    } catch (error) {
+      return;
+    }
+    if (!target) return;
+    const details = target.matches("details") ? target : target.querySelector("details");
+    if (details) details.open = true;
+  }
 
-  document.querySelectorAll("[data-filter-subject-link]").forEach(function (link) {
-    link.addEventListener("click", function () {
-      if (videoSubject) {
-        videoSubject.value = link.dataset.filterSubjectLink;
-        applyVideoFilters(true);
-      }
-      if (videosSection) videosSection.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  });
-
-  /* Open resource cards when a deep link points at them */
-  document.querySelectorAll("a[href^='#resources-'], a[href^='#panel-units-']").forEach(function (link) {
-    link.addEventListener("click", function () {
-      const id = link.getAttribute("href").slice(1);
-      const target = document.getElementById(id);
-      if (!target) return;
-      const details = target.matches("details") ? target : target.querySelector("details");
-      if (details) details.open = true;
-    });
+  openTargetDetails(window.location.hash);
+  window.addEventListener("hashchange", function () {
+    openTargetDetails(window.location.hash);
   });
 
   /* Video dialog */

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}المنهج الكامل — دراستي{% endblock %}
+{% block description %}خريطة منهج الصف الأول الثانوي الترم الأول ٢٠٢٦/٢٠٢٧: وحدات ودروس المواد الست من كتب الطالب الرسمية، مرتبة مادة بمادة.{% endblock %}
+{% block body_class %}page-curriculum{% endblock %}
+
+{% block content %}
+<section class="section section-page reveal" id="curriculum" aria-labelledby="curriculum-title">
+  <div class="page-head">
+    <p class="eyebrow">الخريطة الرسمية</p>
+    <h1 id="curriculum-title">المنهج الكامل، وحدة وحدة</h1>
+    <p class="page-lead">{{ curriculum.track_note }}</p>
+    <p class="page-lead muted">المصدر: كتب الطالب الرسمية للعام {{ curriculum.academic_year }}، والمؤرخة في {{ curriculum.verified_at }}.</p>
+    <div class="page-meta">
+      <span class="section-hint">{{ stats.units }} وحدة</span>
+      <span class="section-hint">{{ stats.lessons }} درس</span>
+      <span class="section-hint">{{ subjects | length }} مواد</span>
+    </div>
+  </div>
+
+  <div class="curriculum-list">
+    {% for sv in subject_views %}
+    <details class="curriculum-block">
+      <summary>
+        <span class="curriculum-index">{{ '%02d' | format(loop.index) }}</span>
+        <h2 class="curriculum-title">{{ sv.title }}<small>{{ sv.book.pages }} صفحة · {{ sv.all_units | length }} وحدة</small></h2>
+        <span class="curriculum-toggle">عرض الوحدات</span>
+      </summary>
+      <div class="curriculum-body">
+        <div class="book-links">
+          <a class="text-link" href="{{ sv.book.url }}" target="_blank" rel="noopener noreferrer">📕 {{ sv.book.title }} ↗</a>
+          {% if sv.syllabus_url %}<a class="text-link" href="{{ sv.syllabus_url }}" target="_blank" rel="noopener noreferrer">فهرس المنهج ↗</a>{% endif %}
+          {% for extra in sv.get('support_books', []) %}
+          <a class="text-link" href="{{ extra.url }}" target="_blank" rel="noopener noreferrer">📗 {{ extra.title }} ↗</a>
+          {% endfor %}
+        </div>
+        <div class="units-grid">
+          {% for unit in sv.all_units %}
+          <article class="unit-card">
+            <div class="unit-head"><h3 class="unit-title">{{ unit.title }}</h3></div>
+            {% if unit.get('grammar') %}<p class="unit-grammar">{{ unit.grammar }}{% if unit.get('grammar_page') %} — ص{{ unit.grammar_page }}{% endif %}</p>{% endif %}
+            {% if unit.get('lessons') %}
+            <ol class="lesson-list">
+              {% for lesson in unit.lessons %}<li><span>{{ lesson.title }}</span>{% if lesson.page %}<small>ص{{ lesson.page }}</small>{% endif %}</li>{% endfor %}
+            </ol>
+            {% endif %}
+            {% if unit.get('topics') %}<p class="unit-topics">{{ unit.topics | join(' · ') }}</p>{% endif %}
+            {% if unit.get('needs_curriculum_check') %}<p class="note">{{ unit.note }}</p>{% endif %}
+          </article>
+          {% endfor %}
+        </div>
+        <a class="text-link" href="{{ url_for('subject_page', subject_id=sv.id) }}">افتح مسار {{ sv.title }} ←</a>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+
+  <div class="source-strip">
+    <h3>مصادر الخريطة</h3>
+    <ul class="link-list">
+      {% for source in curriculum.sources %}
+      <li><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title }} ↗</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

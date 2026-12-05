@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% from "_components.html" import video_card, mindmap, flashcards with context %}
+{% block title %}{{ sv.title }} — دراستي{% endblock %}
+{% block description %}{{ sv.resource.summary if sv.resource else 'مسار مراجعة ' ~ sv.title ~ ' للصف الأول الثانوي الترم الأول.' }}{% endblock %}
+{% block body_class %}page-subject{% endblock %}
+
+{% block content %}
+<section class="section section-page reveal" id="subject-panel-{{ sv.id }}">
+  <div class="page-bar">
+    <a class="text-link" href="{{ url_for('subjects_page') }}">→ كل المواد</a>
+    <span class="section-hint">{{ sv.all_units | length }} وحدات · {{ sv.videos | length }} فيديو</span>
+  </div>
+
+  <article class="subject-panel" aria-labelledby="subject-title">
+    <div class="panel-head">
+      <div class="panel-heading">
+        <p class="eyebrow">مسار المادة</p>
+        <h1 id="subject-title">{{ sv.title }}</h1>
+        {% if sv.resource %}<p class="panel-summary">{{ sv.resource.summary }}</p>{% endif %}
+      </div>
+      <div class="panel-links">
+        <a class="btn btn-small" href="{{ sv.book.url }}" target="_blank" rel="noopener noreferrer">الكتاب الرسمي ↗</a>
+        {% if sv.flow %}<a class="btn btn-small" href="{{ sv.flow.notebook_url }}" target="_blank" rel="noopener noreferrer">دفتر NotebookLM ↗</a>{% endif %}
+        {% if sv.syllabus_url %}<a class="text-link" href="{{ sv.syllabus_url }}" target="_blank" rel="noopener noreferrer">فهرس المنهج ↗</a>{% endif %}
+      </div>
+    </div>
+
+    <div class="panel-grid">
+      <div class="panel-main">
+        <section class="study-flow" aria-labelledby="flow-title-{{ sv.id }}">
+          <div class="mini-head">
+            <h2 class="mini-title" id="flow-title-{{ sv.id }}">من الشرح إلى المراجعة</h2>
+            <span class="muted">أربع خطوات متتالية</span>
+          </div>
+          <div class="flow-steps">
+            <article class="flow-step">
+              <span class="step-index">١</span>
+              <div class="flow-content">
+                <h3 class="step-title">شاهد الشرح</h3>
+                {% if sv.flow_videos.explain %}
+                <p>{{ sv.flow_videos.explain.title }} · {{ duration_text(sv.flow_videos.explain.duration_seconds) }}</p>
+                <div class="step-actions">
+                  <button class="btn btn-small btn-primary" type="button" data-video-open
+                          data-embed="{{ sv.flow_videos.explain.embed_url }}"
+                          data-watch="{{ sv.flow_videos.explain.watch_url }}"
+                          data-title="{{ sv.flow_videos.explain.title }}">شاهد الآن</button>
+                  {% if sv.flow %}<a class="btn btn-small" href="{{ sv.flow.notebook_url }}" target="_blank" rel="noopener noreferrer">مصادر الدفتر ↗</a>{% endif %}
+                </div>
+                {% else %}
+                <p>ابدأ بملخص المادة أدناه، ثم افتح دفتر NotebookLM لقراءة المصادر.</p>
+                {% endif %}
+              </div>
+            </article>
+
+            <article class="flow-step">
+              <span class="step-index">٢</span>
+              <div class="flow-content">
+                <h3 class="step-title">حلّ التدريبات</h3>
+                {% if sv.flow_videos.train %}
+                <p>{{ sv.flow_videos.train.title }} · {{ duration_text(sv.flow_videos.train.duration_seconds) }}</p>
+                <div class="step-actions">
+                  <button class="btn btn-small btn-primary" type="button" data-video-open
+                          data-embed="{{ sv.flow_videos.train.embed_url }}"
+                          data-watch="{{ sv.flow_videos.train.watch_url }}"
+                          data-title="{{ sv.flow_videos.train.title }}">شاهد التدريبات</button>
+                  {% if sv.quiz %}<a class="btn btn-small" href="{{ url_for('quiz_page', quiz_id=sv.quiz.id) }}">تدريب محلي ←</a>{% endif %}
+                </div>
+                {% else %}
+                <p>{% if sv.flow %}{{ sv.flow.train_note or 'لا توجد محاضرة تدريبات منفصلة؛ حلّ الأسئلة المحلية ثم انتقل لاختبار NotebookLM.' }}{% else %}حلّ الأسئلة المحلية ثم انتقل لاختبار NotebookLM.{% endif %}</p>
+                {% if sv.quiz %}<div class="step-actions"><a class="btn btn-small btn-primary" href="{{ url_for('quiz_page', quiz_id=sv.quiz.id) }}">ابدأ التدريب ←</a></div>{% endif %}
+                {% endif %}
+              </div>
+            </article>
+
+            <article class="flow-step">
+              <span class="step-index">٣</span>
+              <div class="flow-content">
+                <h3 class="step-title">اختبر نفسك على NotebookLM</h3>
+                <p>{% if sv.flow %}{{ sv.flow.quiz_title }} · {{ sv.flow.source_count }} مصادر · أُنشئ في {{ sv.flow.generated_at }}{% else %}افتح دفتر المادة واستخدم أداة الاختبار فيه.{% endif %} التصحيح والتفسير داخل NotebookLM.</p>
+                <div class="step-actions">
+                  {% if sv.flow %}<a class="btn btn-small btn-primary" href="{{ sv.flow.quiz_url }}" target="_blank" rel="noopener noreferrer">اختبار NotebookLM ↗</a>{% endif %}
+                  {% if sv.quiz %}<a class="btn btn-small" href="{{ url_for('quiz_page', quiz_id=sv.quiz.id) }}">اختبار محلي مصحّح فوراً ←</a>{% endif %}
+                </div>
+              </div>
+            </article>
+
+            <article class="flow-step">
+              <span class="step-index">٤</span>
+              <div class="flow-content">
+                <h3 class="step-title">راجع الخريطة أو الملصق</h3>
+                <p>ارجع إلى هذه الخطوة وقت ما تحتاج مراجعة سريعة قبل الامتحان.</p>
+                <div class="step-actions">
+                  {% if sv.flow %}<a class="btn btn-small" href="{{ sv.flow.mindmap_url }}" target="_blank" rel="noopener noreferrer">الخريطة الذهنية ↗</a>{% endif %}
+                  <a class="btn btn-small" href="#resources-{{ sv.id }}">الملصق والبطاقات ←</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel-videos" aria-labelledby="panel-videos-title-{{ sv.id }}">
+          <div class="mini-head">
+            <h2 class="mini-title" id="panel-videos-title-{{ sv.id }}">فيديوهات {{ sv.title }}</h2>
+            <a class="text-link" href="{{ url_for('videos_page', subject=sv.id) }}">كل الفيديو ←</a>
+          </div>
+          {% if sv.videos %}
+          <div class="video-grid video-grid-compact">
+            {% for video in sv.videos %}{{ video_card(video, compact=true) }}{% endfor %}
+          </div>
+          {% else %}
+          <p class="empty">لا توجد فيديوهات مرتبطة بهذه المادة بعد.</p>
+          {% endif %}
+        </section>
+      </div>
+
+      <aside class="panel-side" aria-label="ملصق ومصادر {{ sv.title }}">
+        {% if sv.poster_image %}
+        <figure class="poster-figure">
+          <img src="{{ url_for('static', filename=sv.poster_image) }}" alt="ملصق مراجعة {{ sv.title }} من NotebookLM Studio" loading="lazy">
+          <figcaption>مخطّط بياني من NotebookLM Studio — صورة محلية</figcaption>
+        </figure>
+        {% else %}
+        <div class="poster-placeholder">
+          <span aria-hidden="true">∑</span>
+          <p>ملصق الرياضيات النصي جاهز في الملصق والبطاقات أدناه.</p>
+        </div>
+        {% endif %}
+
+        <div class="side-card">
+          <h2 class="side-title">مصادر المادة</h2>
+          <ul class="link-list">
+            <li><a href="{{ sv.book.url }}" target="_blank" rel="noopener noreferrer">{{ sv.book.title }} ↗</a></li>
+            {% for extra in sv.get('support_books', []) %}
+            <li><a href="{{ extra.url }}" target="_blank" rel="noopener noreferrer">{{ extra.title }} ↗</a></li>
+            {% endfor %}
+            {% if sv.flow %}<li><a href="{{ sv.flow.notebook_url }}" target="_blank" rel="noopener noreferrer">دفتر NotebookLM ↗</a></li>{% endif %}
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div class="resource-row" id="resources-{{ sv.id }}">
+      {% if sv.resource %}
+      <details class="resource-card">
+        <summary>ملصق المراجعة السريع <span>{{ sv.resource.poster | length }} نقاط</span></summary>
+        <div class="resource-body">
+          <ul class="poster-list">
+            {% for line in sv.resource.poster %}<li>{{ line }}</li>{% endfor %}
+          </ul>
+          <small class="source-ref">📖 كل سطر مرتبط بمحتوى كتاب الطالب الرسمي</small>
+        </div>
+      </details>
+      <details class="resource-card">
+        <summary>بطاقات المراجعة <span>{{ sv.resource.flashcards | length }} بطاقة</span></summary>
+        <div class="resource-body">
+          <p class="muted">اضغط على السؤال لعرض الإجابة.</p>
+          {{ flashcards(sv.resource.flashcards) }}
+        </div>
+      </details>
+      <details class="resource-card">
+        <summary>الخريطة الذهنية <span>شجرة المحتوى</span></summary>
+        <div class="resource-body">
+          {{ mindmap(sv.resource.mindmap) }}
+          {% if sv.id == 'arabic' %}
+          <figure class="export-figure">
+            <img src="{{ url_for('static', filename='assets/arabic_notebooklm_mindmap.png') }}" alt="خريطة ذهنية مولّدة في NotebookLM لمقرر اللغة العربية" loading="lazy">
+          </figure>
+          {% endif %}
+        </div>
+      </details>
+      {% endif %}
+    </div>
+
+    <details class="units-disclosure" id="panel-units-{{ sv.id }}">
+      <summary><span>وحدات المقرر</span><span>{{ sv.all_units | length }} وحدة</span></summary>
+      <div class="units-grid">
+        {% for unit in sv.all_units %}
+        <article class="unit-card" id="unit-{{ unit.id }}">
+          <div class="unit-head">
+            <h3 class="unit-title">{{ unit.title }}</h3>
+            {% if unit.get('grammar') %}<span class="badge badge-stage">قاعدة</span>{% endif %}
+          </div>
+          {% if unit.get('grammar') %}<p class="unit-grammar">{{ unit.grammar }}{% if unit.get('grammar_page') %} — ص{{ unit.grammar_page }}{% endif %}</p>{% endif %}
+          {% if unit.get('lessons') %}
+          <ol class="lesson-list">
+            {% for lesson in unit.lessons %}<li><span>{{ lesson.title }}</span>{% if lesson.page %}<small>ص{{ lesson.page }}</small>{% endif %}</li>{% endfor %}
+          </ol>
+          {% endif %}
+          {% if unit.get('topics') %}<p class="unit-topics">{{ unit.topics | join(' · ') }}</p>{% endif %}
+          {% if unit.get('needs_curriculum_check') %}<p class="note">{{ unit.note }}</p>{% endif %}
+        </article>
+        {% endfor %}
+      </div>
+    </details>
+  </article>
+</section>
+{% endblock %}

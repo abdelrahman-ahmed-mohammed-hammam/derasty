@@ -6,8 +6,11 @@
   <div class="error-card">
     <p class="eyebrow">٤٠٤</p>
     <h1>لم نجد هذه الصفحة</h1>
-    <p class="muted">ربما تغيّر الرابط أو أن المادة غير مضافة بعد. كل محتوى المنصة متاح الآن من الصفحة الرئيسية.</p>
-    <a class="btn btn-primary" href="{{ url_for('home') }}">العودة إلى الصفحة الرئيسية</a>
+    <p class="muted">ربما تغيّر الرابط أو أن المادة غير مضافة بعد. ابدأ من الصفحة الرئيسية أو من دليل المواد للوصول إلى كل الأقسام.</p>
+    <div class="step-actions">
+      <a class="btn btn-primary" href="{{ url_for('home') }}">العودة إلى الصفحة الرئيسية</a>
+      <a class="btn" href="{{ url_for('subjects_page') }}">دليل المواد</a>
+    </div>
   </div>
 </section>
 {% endblock %}

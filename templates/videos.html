@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% from "_components.html" import video_card with context %}
+{% block title %}مكتبة الفيديو — دراستي{% endblock %}
+{% block description %}فيديوهات مراجعة الصف الأول الثانوي الترم الأول، مع بحث وتصفية بالمادة والمرحلة والنوع، وتشغيل داخل المنصة.{% endblock %}
+{% block body_class %}page-videos{% endblock %}
+
+{% block content %}
+<section class="section section-page reveal" id="videos" aria-labelledby="videos-title"
+         data-initial-subject="{{ selected_subject }}"
+         data-initial-stage="{{ selected_stage }}"
+         data-initial-type="{{ selected_type }}"
+         data-initial-query="{{ selected_query }}">
+  <div class="page-head">
+    <p class="eyebrow">مكتبة موثّقة</p>
+    <h1 id="videos-title">فيديوهات المراجعة</h1>
+    <p class="page-lead">الفيديوهات الأصلية من ملاحظات الدراسة المحلية، ومعها فيديوهات أحدث لمقرر ٢٠٢٦/٢٠٢٧ تحقّق كل منها عبر YouTube oEmbed. اختر فيديو لتشغيله داخل الصفحة.</p>
+    <div class="page-meta">
+      <span class="section-hint">{{ videos | length }} فيديو</span>
+      <span class="section-hint">{{ total_minutes }} دقيقة</span>
+    </div>
+  </div>
+
+  <div class="video-toolbar">
+    <div class="field field-search">
+      <label for="video-search">بحث</label>
+      <div class="input-shell">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input id="video-search" type="search" placeholder="ابحث في عنوان الفيديو..." autocomplete="off">
+        <kbd class="key-hint" aria-hidden="true">/</kbd>
+      </div>
+    </div>
+    <div class="field">
+      <label for="video-subject">المادة</label>
+      <select id="video-subject">
+        <option value="">كل المواد</option>
+        {% for sid, name in subject_names.items() %}<option value="{{ sid }}"{% if selected_subject == sid %} selected{% endif %}>{{ name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="video-stage">المرحلة</label>
+      <select id="video-stage">
+        <option value="">كل المراحل</option>
+        {% for stage in stages %}<option value="{{ stage.id }}"{% if selected_stage == stage.id %} selected{% endif %}>{{ stage.title }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="video-type">النوع</label>
+      <select id="video-type">
+        <option value="">كل الأنواع</option>
+        {% for key, name in content_type_names.items() %}<option value="{{ key }}"{% if selected_type == key %} selected{% endif %}>{{ name }}</option>{% endfor %}
+      </select>
+    </div>
+    <button class="btn btn-small" type="button" id="video-reset">إعادة الضبط</button>
+    <span class="result-count" id="video-count" aria-live="polite">{{ videos | length }} فيديو</span>
+  </div>
+
+  <div class="video-grid" id="video-grid">
+    {% for video in videos %}{{ video_card(video) }}{% endfor %}
+  </div>
+  <p class="empty" id="video-empty" hidden>لا توجد نتائج مطابقة. جرّب تعديل البحث أو إعادة الضبط.</p>
+  <div class="center-actions"><button class="btn" type="button" id="video-more">عرض المزيد</button></div>
+</section>
+{% endblock %}

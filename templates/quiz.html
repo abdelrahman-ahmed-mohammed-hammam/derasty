@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}{{ active_quiz.title }} — دراستي{% endblock %}
+{% block description %}{{ active_quiz.title }}: {{ active_quiz.questions | length }} سؤالاً للصف الأول الثانوي الترم الأول، بتصحيح فوري وتفسير ومرجع من الكتاب الرسمي.{% endblock %}
+{% block body_class %}page-quiz{% endblock %}
+
+{% block content %}
+<section class="section section-page reveal" id="quiz" aria-labelledby="quiz-title">
+  <div class="page-bar">
+    <a class="text-link" href="{{ url_for('quizzes_page') }}">→ كل الاختبارات</a>
+    <span class="section-hint">بدون تسجيل</span>
+  </div>
+
+  <div class="page-head">
+    <p class="eyebrow">تصحيح فوري</p>
+    <h1 id="quiz-title">{{ subject_names[active_quiz.subject_id] }}</h1>
+    <p class="page-lead">اختر إجابة لكل سؤال ثم صحّح؛ يظهر لك التصحيح والتفسير والمرجع في الصفحة نفسها دون حفظ أي نتيجة.</p>
+  </div>
+
+  <nav class="quiz-picker" aria-label="اختبارات المواد">
+    {% for item in quizzes %}
+    <a class="quiz-chip{% if item.id == active_quiz_id %} is-active{% endif %}" href="{{ url_for('quiz_page', quiz_id=item.id) }}"{% if item.id == active_quiz_id %} aria-current="page"{% endif %}>
+      <span>{{ subject_names[item.subject_id] }}</span>
+      <small>{{ item.questions | length }} أسئلة</small>
+    </a>
+    {% endfor %}
+  </nav>
+
+  <div class="quiz-head">
+    <div>
+      <p class="eyebrow">{{ subject_names[active_quiz.subject_id] }}</p>
+      <h2>{{ active_quiz.title }}</h2>
+      <p class="muted">{{ active_quiz.spec_source }} · {{ active_quiz.questions | length }} سؤالاً</p>
+    </div>
+    {% if flow %}
+    <a class="btn btn-small" href="{{ flow.quiz_url }}" target="_blank" rel="noopener noreferrer">اختبار NotebookLM ↗</a>
+    {% endif %}
+  </div>
+
+  {% if result %}
+  <div class="result-layout" aria-live="polite">
+    <div class="score-ring" style="--score: {{ result.percent }}%" role="img" aria-label="النتيجة {{ result.percent }} بالمئة">
+      <strong>{{ result.percent }}<small>٪</small></strong>
+      <span>{{ result.score }} / {{ result.total }}</span>
+    </div>
+    <div class="result-copy">
+      <p class="eyebrow">نتيجتك</p>
+      <h3>{% if result.percent >= 80 %}أحسنت! راجع الإجابات الخاطئة فقط.{% elif result.percent >= 50 %}جيد؛ أعد قراءة الملصق والبطاقات ثم حاول مرة أخرى.{% else %}ابدأ بالملخص والخريطة الذهنية للمادة قبل إعادة الاختبار.{% endif %}</h3>
+      <p class="muted">إجابات صحيحة: {{ result.score }} · إجابات تحتاج مراجعة: {{ result.total - result.score }}</p>
+      {% if weak_units %}
+      <p class="weak-units">أكثر الأجزاء التي تحتاج مراجعة:
+        {% for unit in weak_units %}<a class="badge badge-link" href="{{ url_for('subject_page', subject_id=result.subject_id) }}#panel-units-{{ result.subject_id }}">{{ unit.title }}</a>{% endfor %}
+      </p>
+      {% endif %}
+      <div class="step-actions">
+        <a class="btn btn-primary" href="{{ url_for('quiz_page', quiz_id=active_quiz.id) }}">إعادة الاختبار</a>
+        <a class="btn" href="{{ url_for('subject_page', subject_id=result.subject_id) }}">راجع مسار المادة ←</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="corrections">
+    <div class="mini-head"><h3>التصحيح التفصيلي</h3><span class="muted">{{ result.total }} سؤالاً</span></div>
+    {% for item in result.details %}
+    <article class="correction {% if item.is_correct %}is-correct{% else %}is-wrong{% endif %}">
+      <div class="correction-head">
+        <span class="status-icon" aria-hidden="true">{{ '✓' if item.is_correct else '×' }}</span>
+        <h4>{{ loop.index }}. {{ item.text }}</h4>
+        <span class="badge {% if item.is_correct %}badge-good{% else %}badge-bad{% endif %}">{{ 'صحيح' if item.is_correct else 'يحتاج مراجعة' }}</span>
+      </div>
+      <div class="answer-grid">
+        <div class="answer-box">
+          <span>إجابتك</span>
+          {% if item.chosen is none %}<strong class="muted">لم تختر إجابة</strong>{% else %}<strong>{{ item.options[item.chosen] }}</strong>{% endif %}
+        </div>
+        <div class="answer-box is-correct-answer">
+          <span>الإجابة الصحيحة</span>
+          <strong>{{ item.options[item.correct] }}</strong>
+        </div>
+      </div>
+      {% if item.explanation %}<p class="explanation"><strong>التفسير:</strong> {{ item.explanation }}</p>{% endif %}
+      {% if item.source_ref %}<small class="source-ref">📖 المرجع: {{ item.source_ref }}</small>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="quiz-status"><span id="quiz-answered">0</span> من {{ active_quiz.questions | length }} سؤالاً — يمكنك التسليم بإجابات جزئية.</div>
+  <form class="quiz-form" method="post" action="{{ url_for('quiz_page', quiz_id=active_quiz.id) }}" data-quiz-form data-total="{{ active_quiz.questions | length }}">
+    {% set letters = ['أ', 'ب', 'ج', 'د'] %}
+    {% for question in active_quiz.questions %}
+    <fieldset class="question-card">
+      <legend><span class="q-number">{{ '%02d' | format(loop.index) }}</span>{{ question.text }}</legend>
+      <div class="options-grid">
+        {% for option in question.options %}
+        <label class="option">
+          <input type="radio" name="{{ question.id }}" value="{{ loop.index0 }}">
+          <span class="option-letter" aria-hidden="true">{{ letters[loop.index0] }}</span>
+          <span class="option-text">{{ option }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    {% endfor %}
+    <div class="quiz-submit">
+      <button class="btn btn-primary btn-large" type="submit">صحّح إجاباتي الآن</button>
+      <p class="muted">التصحيح يظهر في الصفحة فقط، ولا يُخزَّن أي شيء في المتصفح.</p>
+    </div>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

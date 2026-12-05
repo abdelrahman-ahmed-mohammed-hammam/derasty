@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}الاختبارات — دراستي{% endblock %}
+{% block description %}ستة اختبارات محلية للصف الأول الثانوي الترم الأول، عشرة أسئلة لكل مادة، بتصحيح فوري وتفسير ومرجع من الكتاب الرسمي.{% endblock %}
+{% block body_class %}page-quizzes{% endblock %}
+
+{% block content %}
+<section class="section section-page reveal" id="quiz" aria-labelledby="quiz-title">
+  <div class="page-head">
+    <p class="eyebrow">تصحيح فوري</p>
+    <h1 id="quiz-title">اختبر نفسك الآن</h1>
+    <p class="page-lead">ستة اختبارات محلية، عشرة أسئلة لكل مادة، مع تفسير ومرجع من كتاب الطالب الرسمي. لا تُحفظ النتائج ولا توجد حسابات.</p>
+    <div class="page-meta">
+      <span class="section-hint">{{ quizzes | length }} اختبارات</span>
+      <span class="section-hint">{{ stats.questions }} سؤال</span>
+      <span class="section-hint">بدون تسجيل</span>
+    </div>
+  </div>
+
+  <div class="quiz-hub-grid">
+    {% for item in quizzes %}
+    <a class="quiz-hub-card" href="{{ url_for('quiz_page', quiz_id=item.id) }}">
+      <span class="eyebrow">{{ subject_names[item.subject_id] }}</span>
+      <strong>{{ item.title }}</strong>
+      <small>{{ item.spec_source }} · {{ item.questions | length }} أسئلة</small>
+      <span class="quiz-hub-foot"><span>ابدأ الاختبار</span><span class="arrow" aria-hidden="true">←</span></span>
+    </a>
+    {% endfor %}
+  </div>
+
+  <div class="note-card">
+    <h2 class="note-title">قبل أن تبدأ</h2>
+    <ul>
+      <li>الأسئلة مبنية على كتب الطالب الرسمية للعام {{ curriculum.academic_year }}.</li>
+      <li>يمكنك التسليم بإجابات جزئية، ويظهر التصحيح كاملاً في صفحة الاختبار.</li>
+      <li>لا يوجد تسجيل دخول ولا تُخزَّن أي نتيجة في المتصفح.</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}

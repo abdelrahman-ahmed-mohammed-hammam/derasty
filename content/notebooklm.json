@@ -1,9 +1,8 @@
 {
   "schema_version": 2,
   "verified_at": "2026-11-28",
-  "owner_account": "abdelrahman.king.of.all@gmail.com",
   "sharing": "anyone_with_link",
-  "note": "روابط فعلية لدفاتر NotebookLM ومخرجاتها (اختبارات وخرائط ذهنية). الحساب الإفتراضي فارغ، وحساب abdelrahman.king.of.all يحتوي فقط على الدفاتر الستة للمواد وهي عامة بالرابط؛ لا توجد روابط تقديرية أو وهمية.",
+  "note": "روابط فعلية لدفاتر NotebookLM ومخرجاتها (اختبارات وخرائط ذهنية). الدفاتر الستة للمواد عامة بالرابط؛ لا توجد روابط تقديرية أو وهمية.",
   "subjects": {
     "arabic": {
       "notebook_url": "https://notebook.google.com/notebook/e13ec51d-3b52-4ae6-9d77-9897f35b935c",

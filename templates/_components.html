@@ -19,7 +19,7 @@
     {% if video.is_new %}<span class="video-new">جديد ٢٠٢٧</span>{% endif %}
   </button>
   <div class="video-body">
-    <h3>{{ video.title }}</h3>
+    <h2 class="video-title">{{ video.title }}</h2>
     <p class="video-meta">{{ subject_names[video.subject_id] }} · {{ content_type_names[video.content_type] }}{% if not compact and video.channel %} · {{ video.channel }}{% endif %}</p>
     <div class="badges">
       {% for stage_id in video.stage_ids %}

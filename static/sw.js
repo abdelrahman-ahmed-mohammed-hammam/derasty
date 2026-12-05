@@ -1,8 +1,14 @@
 /* Derasty offline shell. No backend calls: only same-origin pages and static files. */
-const VERSION = 5;
-const CACHE_NAME = "derasty-v5";
+const VERSION = 6;
+const CACHE_NAME = "derasty-v6";
 const CORE_ASSETS = [
   "/",
+  "/subjects",
+  "/curriculum",
+  "/stages",
+  "/videos",
+  "/quiz",
+  "/sources",
   "/static/css/styles.css?v=" + VERSION,
   "/static/js/app.js?v=" + VERSION,
   "/static/js/pwa.js?v=" + VERSION,

@@ -41,12 +41,12 @@
   }
   </script>
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="icon" href="{{ url_for('static', filename='icons/favicon.svg') }}?v=5" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}?v=5">
-  <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}?v=5">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}?v=5">
-  <script src="{{ url_for('static', filename='js/app.js') }}?v=5" defer></script>
-  <script src="{{ url_for('static', filename='js/pwa.js') }}?v=5" data-sw-url="{{ url_for('service_worker') }}" defer></script>
+  <link rel="icon" href="{{ url_for('static', filename='icons/favicon.svg') }}?v=6" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}?v=6">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}?v=6">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}?v=6">
+  <script src="{{ url_for('static', filename='js/app.js') }}?v=6" defer></script>
+  <script src="{{ url_for('static', filename='js/pwa.js') }}?v=6" data-sw-url="{{ url_for('service_worker') }}" defer></script>
 </head>
 <body class="{% block body_class %}{% endblock %}">
   <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
@@ -83,12 +83,13 @@
       </a>
 
       <nav class="main-nav" id="primary-nav" aria-label="أقسام المنصة">
-        <a href="{{ url_for('home') }}#subjects">المواد</a>
-        <a href="{{ url_for('home') }}#curriculum">المنهج</a>
-        <a href="{{ url_for('home') }}#stages">المراحل</a>
-        <a href="{{ url_for('home') }}#videos">الفيديو</a>
-        <a href="{{ url_for('home') }}#quiz">الاختبار</a>
-        <a href="{{ url_for('home') }}#sources">المصادر</a>
+        <a href="{{ url_for('home') }}"{% if nav_section == 'home' %} class="is-active" aria-current="page"{% endif %}>الرئيسية</a>
+        <a href="{{ url_for('subjects_page') }}"{% if nav_section == 'subjects' %} class="is-active" aria-current="page"{% endif %}>المواد</a>
+        <a href="{{ url_for('curriculum_page') }}"{% if nav_section == 'curriculum' %} class="is-active" aria-current="page"{% endif %}>المنهج</a>
+        <a href="{{ url_for('stages_page') }}"{% if nav_section == 'stages' %} class="is-active" aria-current="page"{% endif %}>المراحل</a>
+        <a href="{{ url_for('videos_page') }}"{% if nav_section == 'videos' %} class="is-active" aria-current="page"{% endif %}>الفيديو</a>
+        <a href="{{ url_for('quizzes_page') }}"{% if nav_section == 'quiz' %} class="is-active" aria-current="page"{% endif %}>الاختبار</a>
+        <a href="{{ url_for('sources_page') }}"{% if nav_section == 'sources' %} class="is-active" aria-current="page"{% endif %}>المصادر</a>
         <p class="nav-mobile-note">إعداد: عبدالرحمن أحمد محمد همام</p>
       </nav>
 

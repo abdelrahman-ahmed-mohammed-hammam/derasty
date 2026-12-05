@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}خطة المراحل — دراستي{% endblock %}
+{% block description %}خطة مراجعة الصف الأول الثانوي الترم الأول من أكتوبر إلى منتصف العام، مع فيديوهات كل مرحلة مقسّمة حسب المادة.{% endblock %}
+{% block body_class %}page-stages{% endblock %}
+
+{% block content %}
+<section class="section section-page reveal" id="stages" aria-labelledby="stages-title">
+  <div class="page-head">
+    <p class="eyebrow">خطة المراجعة</p>
+    <h1 id="stages-title">من أكتوبر إلى منتصف العام</h1>
+    <p class="page-lead">الفيديوهات في ملاحظات الدراسة طويلة؛ لذلك صُنّفت حسب المرحلة حتى تختار المادة المطلوبة بدل مشاهدة محاضرة كاملة عن درس واحد.</p>
+    <div class="page-meta">
+      <span class="section-hint">{{ stage_views | length }} مراحل</span>
+      <span class="section-hint">{{ stats.videos }} فيديو</span>
+    </div>
+  </div>
+
+  <div class="timeline">
+    {% for stage in stage_views %}
+    <article class="stage-card">
+      <span class="stage-marker">{{ '%02d' | format(loop.index) }}</span>
+      <div class="stage-content">
+        <h2 class="stage-title">{{ stage.title }}</h2>
+        <p>{{ stage.description }}</p>
+        <div class="badges">
+          <span class="badge">{{ stage.video_count }} فيديو</span>
+          <span class="badge">{{ stage.minutes }} دقيقة</span>
+          {% for sid in stage.subject_ids %}<span class="badge badge-stage">{{ subject_names[sid] }}</span>{% endfor %}
+        </div>
+        <a class="btn btn-small" href="{{ url_for('videos_page', stage=stage.id) }}">استعرض فيديوهات المرحلة ←</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="note-card">
+    <h2 class="note-title">لماذا هذا التقسيم؟</h2>
+    <ul>
+      <li><strong>أكتوبر — التأسيس:</strong> شروح الوحدات أولاً، قبل أي مراجعة.</li>
+      <li><strong>نوفمبر — المراجعة الشهرية:</strong> ثلاث مراجعات مركّزة (العربية، العلوم، الإنجليزية).</li>
+      <li><strong>الاستعداد لمنتصف العام:</strong> مراجعات شاملة وحل نماذج لكل المواد.</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}
